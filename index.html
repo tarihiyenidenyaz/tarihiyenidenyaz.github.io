@@ -1109,8 +1109,12 @@ body[data-theme="fixed"]:has(#screen-seasons:not(.hidden)){background-image:radi
             return year>=row[3]&&(year<=row[4]||row[4]===2026&&year>2026)&&age>=(cat==='COACH'?32:17)&&age<=marketAgeLimit(cat);
         }
         function marketName(n){
-            const k=playerKey(n);
-            return ({alissonbecker:'alisson',beraldo:'lucasberaldo',danielalves:'danialves',nelsondida:'dida',coutinho:'philippecoutinho',subotic:'nevensubotic',pique:'gerardpique',vidic:'nemanjavidic',giggs:'ryangiggs',scholes:'paulscholes',xavi:'xavihernandez',pedro:'pedrorodriguez',adriano:'adrianocorreia',robinvanpersie:'robinvanpersie',fabregas:'cescfabregas',messi:'lionelmessi',ronaldaraujo:'ronaldaraujo',araujo:'ronaldaraujo',juleskounde:'juleskounde',kounde:'juleskounde',bastoni:'alessandrobastoni',judebellingham:'judebellingham'})[k]||k;
+            const cache=marketName.cache||(marketName.cache=new Map());
+            if(cache.has(n))return cache.get(n);
+            const k=playerKey(n),aliases=marketName.aliases||(marketName.aliases={alissonbecker:'alisson',beraldo:'lucasberaldo',danielalves:'danialves',nelsondida:'dida',coutinho:'philippecoutinho',subotic:'nevensubotic',pique:'gerardpique',vidic:'nemanjavidic',giggs:'ryangiggs',scholes:'paulscholes',xavi:'xavihernandez',pedro:'pedrorodriguez',adriano:'adrianocorreia',robinvanpersie:'robinvanpersie',fabregas:'cescfabregas',messi:'lionelmessi',ronaldaraujo:'ronaldaraujo',araujo:'ronaldaraujo',juleskounde:'juleskounde',kounde:'juleskounde',bastoni:'alessandrobastoni',judebellingham:'judebellingham'});
+            const result=aliases[k]||k;
+            if(cache.size>=50000)cache.clear();
+            cache.set(n,result);return result;
         }
 
         function eraCandidates(cat,year){
@@ -2098,7 +2102,7 @@ body[data-theme="fixed"]:has(#screen-seasons:not(.hidden)){background-image:radi
             });
 
             state = {
-                season: JSON.parse(JSON.stringify(season)),
+                season: JSON.parse(JSON.stringify({...season,market:null})),
                 year:Number(season.title.slice(0,4)),baseId:season.id,
                 euroCompetition:initialCompetition(season.id),
                 rosterRevision:0,
@@ -3993,9 +3997,10 @@ body[data-theme="fixed"]:has(#screen-seasons:not(.hidden)){background-image:radi
             const names=leagueNames().filter(n=>n!==state.season.club);
             const blocked=new Set([...blockedMarketNames(),...Object.values(state.squad).filter(Boolean).map(p=>marketName(p.name)),...KEYS.map(k=>reserveAt(k)).filter(Boolean).map(p=>marketName(p.name))]);
             const pool=Object.entries(state.season.market).filter(([k,v])=>k!=='COACH'&&Array.isArray(v)).flatMap(([,v])=>v).filter(p=>p.age<35&&p.ovr>=65&&p.price>0&&!blocked.has(marketName(p.name)));
+            pool.sort((a,b)=>b.ovr-a.ovr);
             const num=Math.min(names.length,Math.max(3,Math.round(names.length/4)));
             const clubs=names.slice().sort(()=>Math.random()-.5).slice(0,num);
-            for(const club of clubs){const choices=pool.filter(p=>!blocked.has(marketName(p.name))&&recruitmentEligible(club,p,p.price));if(!choices.length)continue;const quality=choices.sort((a,b)=>b.ovr-a.ovr).slice(0,Math.max(8,Math.ceil(choices.length*.18)));const p=quality[Math.floor(Math.random()*quality.length)];blocked.add(marketName(p.name));addRivalSigning(club,p,p.price);}
+            for(const club of clubs){const profile=recruitProfile(club);const choices=pool.filter(p=>!blocked.has(marketName(p.name))&&p.price<=profile.cap&&p.ovr<=profile.rating+(profile.rating>=90?8:3)&&p.ovr>=profile.rating-9);if(!choices.length)continue;const quality=choices.slice(0,Math.max(8,Math.ceil(choices.length*.18)));const p=quality[Math.floor(Math.random()*quality.length)];blocked.add(marketName(p.name));addRivalSigning(club,p,p.price);}
             state.marketOffersByCat={};state.currentMarketOffers=[];
         }
         function sendYouthLoan(k){
@@ -4993,9 +4998,9 @@ body[data-theme="fixed"]:has(#screen-seasons:not(.hidden)){background-image:radi
                 if(location.hostname==='tarihiyenidenyaz.github.io'){
                     const beacon=document.createElement('script');beacon.type='module';beacon.src='https://static.cloudflareinsights.com/beacon.min.js';beacon.setAttribute('data-cf-beacon','{"token":"7fc16c9c189545dba5126d27a7696e27"}');document.head.appendChild(beacon);
                 }
-                let checking=false;
+                let checking=false,lastMaintenanceCheck=0;
                 async function checkMaintenance(){
-                    if(checking)return;checking=true;
+                    if(checking||Date.now()-lastMaintenanceCheck<30000)return;checking=true;lastMaintenanceCheck=Date.now();
                     try{const response=await fetch(location.origin+'/',{cache:'no-store'});if(response.ok&&/<title>[^<]*Bakımda<\/title>/i.test(await response.text())){saveGame();location.reload();}}
                     catch{}finally{checking=false;}
                 }
