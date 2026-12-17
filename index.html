@@ -278,7 +278,60 @@ body[data-theme="fixed"]:has(#screen-seasons:not(.hidden)){background-image:radi
 @media(max-width:600px){.landing-hero{background-position:55% center}.landing-portrait{width:85%;height:100%;opacity:.75;object-position:24% center;mask-image:linear-gradient(90deg,#000 0%,#0008 55%,transparent 100%)}.landing-hero:before{background:linear-gradient(90deg,#07101a38,#07101a8c 40%,#07101a50),linear-gradient(180deg,#06101b24,#06101b50 40%,#06101bd9 100%)}.landing-club img{width:35px;height:35px}}
 
 </style>
-</head>
+
+<style>
+/* v6.6: touch-friendly substitutions and structured season reports */
+.v66-subs{border-top:1px solid #334155;margin-top:16px;padding-top:12px}
+.v66-subs h3,.v66-report h4{font-size:14px;font-weight:800;color:#f1f5f9;margin:0 0 7px}
+.v66-subs p{color:#94a3b8;font-size:11px;margin:0 0 10px}
+.v66-sub-list{display:grid;gap:6px}
+.v66-sub{display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;gap:9px;padding:8px;border:1px solid #334155;background:#101e32;border-radius:10px}
+.v66-sub .v66-rating{border-radius:8px;padding:7px 2px;text-align:center;font-weight:900;background:#124536;color:#a7f3d0;font-size:15px}
+.v66-sub .v66-rating.v66-offrole{background:#551f2c;color:#fecdd3}
+.v66-sub b{display:block;font-size:13px;color:#f1f5f9;overflow-wrap:anywhere}
+.v66-sub small{display:block;font-size:10px;color:#a5b4c8;line-height:1.4}
+.v66-sub button{min-height:42px;padding:8px 10px;font-size:12px}
+.v66-sub button:hover{border-color:#facc15;color:#facc15}
+#career-report{padding:0}.v66-report{padding:13px;line-height:1.5}
+.v66-report-header{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.v66-report-header h3{font-size:15px;font-weight:900;color:#f1f5f9}
+.v66-report-status{padding:9px 11px;border-radius:8px;border:1px solid #27694e;background:#12372b;color:#a7f3d0;margin-bottom:10px;font-weight:700}
+.v66-report-status.warning{border-color:#9b5a34;background:#43291c;color:#fed7aa}
+.v66-report-status.fired{border-color:#9f4653;background:#461e29;color:#fecdd3}
+.v66-report-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-bottom:10px}
+.v66-metric{background:#0a1527;border:1px solid #29394d;border-radius:9px;padding:9px;min-width:0}
+.v66-metric span{display:block;color:#a5b4c8;font-size:11px}
+.v66-metric b{display:block;font-size:17px;color:#f1f5f9;font-weight:900;overflow-wrap:anywhere}
+.v66-report-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.v66-report-card{padding:11px;background:#0a1527;border:1px solid #29394d;border-radius:9px;min-width:0}
+.v66-report-card p{font-size:12px;color:#cbd5e1;margin:5px 0;overflow-wrap:anywhere}
+.v66-report-card .v66-income{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:4px 0}
+.v66-income b{color:#6ee7b7;white-space:nowrap}
+.v66-report-more{margin-top:8px;padding:9px 11px;border:1px solid #334155;border-radius:8px}
+.v66-report-more summary{cursor:pointer;font-weight:800;color:#e2e8f0}
+.v66-report-more p{margin:5px 0;overflow-wrap:anywhere}
+.stat-table .v66-sort{border:0;background:transparent;color:inherit;font-weight:800;padding:8px 0;min-height:34px;width:100%;cursor:pointer;text-align:center;white-space:nowrap}
+.stat-table th:first-child .v66-sort{text-align:left}
+.stat-table th[aria-sort="descending"] .v66-sort{color:#fff;background:#29384b;border-radius:5px}
+.stat-table .v66-group td{width:auto!important;text-align:left!important;color:#a5b4c8;background:#142237;font-size:10px;font-weight:800;letter-spacing:.04em}
+.stat-table .v66-sort:focus-visible,.v66-sub button:focus-visible{outline:2px solid #facc15;outline-offset:1px}
+.v66-super-heading{margin:12px 0 6px;font-weight:900;color:#fef08a;font-size:13px}
+.v66-super-row{padding:10px;border:1px solid #334155;border-radius:10px;background:#101e32;font-size:12px;margin:6px 0}
+.v66-super-row b{color:#f1f5f9}.v66-super-row .v66-win{color:#6ee7b7}.v66-super-row .v66-loss{color:#fda4af}
+@media(max-width:600px){.v66-report-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.v66-report-grid{grid-template-columns:1fr}.v66-sub{gap:7px;padding:7px;grid-template-columns:38px minmax(0,1fr) auto}.v66-sub button{padding:7px}.v66-report{padding:10px}.stat-table th:not(:first-child),.stat-table td:not(:first-child){width:34px}}
+</style>
+<style>
+.v67-sponsors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:8px 0}
+.v67-sponsor{display:flex;flex-direction:column;gap:5px;border:1px solid #394b64;padding:10px;border-radius:9px;background:#0c182a;min-width:0}
+.v67-sponsor header{display:flex;justify-content:space-between;flex-wrap:wrap;gap:3px;align-items:center;font-weight:900;color:#f1f5f9;font-size:12px;overflow-wrap:anywhere}
+.v67-sponsor .v67-kind{color:#a5b4c8;font-size:10px}
+.v67-sponsor dl{display:grid;gap:3px;margin:0}.v67-sponsor dl div{display:flex;justify-content:space-between;gap:6px;align-items:center}.v67-sponsor dt{color:#cbd5e1}.v67-sponsor dd{color:#86efac;font-weight:800;margin:0;white-space:nowrap}
+.v67-sponsor .v67-target{color:#fcd34d;min-height:1.5em}.v67-sponsor .v67-total{border-top:1px solid #334155;padding-top:5px;color:#f1f5f9;font-weight:800}
+.v67-sponsor button{margin-top:auto;min-height:36px;background:#1d3448;border-color:#608398}
+.v67-sponsor.v67-signed{border-color:#36af85}.v67-sponsor .v67-rare{color:#fde68a}
+.v67-sponsor-note{color:#94a3b8;font-size:11px;margin-top:5px}
+@media(max-width:700px){.v67-sponsors{grid-template-columns:1fr}.v67-sponsor button{min-height:40px}}
+</style></head>
 <body data-club="FB" class="font-sans antialiased selection:bg-fbYellow selection:text-fbNavy">
     <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
@@ -690,7 +743,7 @@ body[data-theme="fixed"]:has(#screen-seasons:not(.hidden)){background-image:radi
 
                     <div class="lg:col-span-6 space-y-2.5">
                         <h4 id="europe-competition-heading" class="font-display text-base font-bold text-sky-300 uppercase mb-2">Avrupa Kupası</h4>
-                        <div id="sim-europe-list" class="space-y-2"></div>
+                        <div id="sim-europe-list" class="space-y-2"></div><div id="v66-super-results" class="hidden" data-keep-language></div>
                     </div>
                 </div>
             </div>
@@ -1769,8 +1822,8 @@ body[data-theme="fixed"]:has(#screen-seasons:not(.hidden)){background-image:radi
             document.getElementById('landing-club-title').textContent=v6t('KULÜP SEÇİMİ','CHOOSE YOUR CLUB');document.getElementById('landing-hint').textContent=v6t('İstediğin takımla kariyerine başla, tarihi baştan yaz.','Start your career with any club and rewrite history.');
             document.getElementById('landing-clubs').innerHTML=Object.entries(CLUBS).map(([code,c])=>'<button class="landing-club" data-team="'+code+'" aria-pressed="'+(currentClub===code)+'" onclick="selectLandingClub(\''+code+'\')"><img src="'+HOME_LOGOS[code]+'" alt=""><span>'+v6esc(c.name.toUpperCase())+'</span></button>').join('');
             document.getElementById('landing-save-title').innerHTML='<i class="fa-solid fa-folder-open"></i> '+v6t('Kayıt Dosyaları','Career Saves');
-            document.getElementById('landing-update-title').innerHTML='<i class="fa-solid fa-bullhorn"></i> '+v6t('Son Güncellemeler','Latest Updates')+' <small style="margin-left:auto;color:var(--club-accent)">v6.4</small>';
-            document.getElementById('landing-update-list').innerHTML=[v6t('Yeni ana sayfa görseli, gerçek kulüp logoları.','New home artwork and authentic club crests.'),v6t('Daha güçlü sponsorluklar ve nadir nakit destekleri.','Improved sponsorship and rare cash boosts.'),v6t('Ocak transfer dönemi ve üç kariyer kaydı.','January transfer window and three career saves.')].map(x=>'<li>'+x+'</li>').join('');
+            document.getElementById('landing-update-title').innerHTML='<i class="fa-solid fa-bullhorn"></i> '+v6t('Son Güncellemeler','Latest Updates')+' <small style="margin-left:auto;color:var(--club-accent)">v6.7</small>';
+            document.getElementById('landing-update-list').innerHTML=[v6t('100 farklı sponsorluk anlaşması ve yeni hedef bonusları.','100 varied sponsorship deals and new target bonuses.'),v6t('Kadro sıralı ve sıralanabilir oyuncu istatistikleri.','Lineup-ordered and sortable player statistics.'),v6t('Süper Kupa maçları ve yenilenen yönetim raporu.','Super cup match results and refreshed board report.')].map(x=>'<li>'+x+'</li>').join('');
             document.getElementById('back-landing').textContent=v6t('← Ana Sayfaya Dön','← Back to Home');document.getElementById('nav-landing').innerHTML='<i class="fa-solid fa-house"></i> <span>'+v6t('Ana Sayfa','Home')+'</span>';applyLandingTheme();
         }
         function selectLandingClub(code){if(!CLUBS[code]||state.season)return;currentClub=code;try{localStorage.setItem('tyy-home-club',code);}catch{}renderClubSwitcher();renderLanding();renderSeasonsScreen();}
@@ -3150,9 +3203,32 @@ body[data-theme="fixed"]:has(#screen-seasons:not(.hidden)){background-image:radi
         }
         function renderCareerReport(r){
             const el=document.getElementById('career-report');if(!el)return;ensureCareerSystems();const rev=r.careerReview;
-            if(!rev){el.innerHTML=careerRecordsHtml();return;}
-            const status=rev.fired?v6t('Yönetim görevine son verdi. Sezon seçerek yeni kariyer açabilirsin.','The board has dismissed you. Choose a season to start a new career.'):rev.failed?v6t('Yönetim başarısızlık nedeniyle uyardı.','The board issued a performance warning.'):v6t('Yönetim sezon performansından memnun.','The board is satisfied with the season.');
-            el.innerHTML='<strong>'+v6t('YÖNETİM, BASIN & TARAFTAR','BOARD, PRESS & FANS')+'</strong><div class="'+(rev.failed?'v6-bad':'v6-good')+'">'+status+'</div><div>'+v6t('Lig hedefi: ilk ','League target: top ')+rev.target+' · '+v6t('İtibar','Reputation')+' '+rev.rep+'/100 · '+v6t('Taraftar ve basın: ','Fans and press: ')+(rev.cups?v6t('Kupa coşkusu!','Celebrating silverware!'):rev.failed?v6t('Sonuçlar eleştiriliyor.','Results under criticism.'):v6t('Olumlu değerlendirme.','Positive assessment.'))+'</div><div>'+v6t('Forma geliri','Shirt income')+' €'+(r.incomeBreakdown?.shirtIncome||0)+'M · '+v6t('Bilet geliri','Ticket income')+' €'+(r.incomeBreakdown?.ticketIncome||0)+'M</div><div>'+v6t('Az süre aldığı için mutsuz: ','Unhappy with playing time: ')+(rev.unhappy.length?rev.unhappy.map(v6esc).join(', '):'—')+'</div><div>'+v6t('Simülasyon ödülleri (performans eşiği)','Simulated awards (performance thresholds)')+' · 🏅 Ballon d’Or: '+v6esc(r.careerAwards?.ballon||'—')+' · 👟 '+v6t('Altın Ayakkabı','Golden Shoe')+': '+v6esc(r.careerAwards?.goldenBoot||'—')+'</div>'+careerRecordsHtml();
+            const h=(t,e)=>v6t(t,e), esc=v6esc, c=state.career;
+            const status=rev?.fired?h('Yönetim görevine son verdi. Sezon seçerek yeni kariyer açabilirsin.','The board has dismissed you. Choose a season to start a new career.'):rev?.failed?h('Yönetim başarısızlık nedeniyle uyardı.','The board issued a performance warning.'):rev?h('Yönetim sezon performansından memnun.','The board is satisfied with the season.'):h('Bu kayıt için yönetim değerlendirmesi bulunmuyor.','No board assessment is available for this save.');
+            const metric=(label,value)=>'<div class="v66-metric"><span>'+label+'</span><b>'+esc(value)+'</b></div>';
+            const income=(label,value)=>'<div class="v66-income"><span>'+label+'</span><b>€'+esc(value||0)+'M</b></div>';
+            const press=rev?.cups?h('Kupa coşkusu!','Celebrating silverware!'):rev?.failed?h('Sonuçlar eleştiriliyor.','Results under criticism.'):rev?h('Olumlu değerlendirme.','Positive assessment.'):'—';
+            const unhappy=rev?.unhappy||[];
+            const players=Object.values(c.players||{}),top=players.slice().sort((a,b)=>b.goals-a.goals)[0],legends=players.filter(p=>p.apps>=100||p.goals>=60).sort((a,b)=>b.apps-a.apps);
+            el.innerHTML='<div class="v66-report"><div class="v66-report-header"><h3>'+h('YÖNETİM, BASIN & TARAFTAR','BOARD, PRESS & FANS')+'</h3></div>'+
+            '<div class="v66-report-status '+(rev?.fired?'fired':rev?.failed?'warning':'')+'">'+status+'</div>'+
+            '<div class="v66-report-metrics">'+metric(h('Lig hedefi','League target'),rev?.target?h('İlk ','Top ')+rev.target:'—')+metric(h('Kulüp itibarı','Club reputation'),(rev?.rep??c.reputation)+'/100')+metric(h('Yönetim uyarısı','Board warnings'),(rev?.streak??c.failureStreak??0)+'/2')+metric(h('Taraftar desteği','Fan support'),(rev?.fanBoost??c.fanBoost??0)+'/8')+'</div>'+
+            '<div class="v66-report-grid"><section class="v66-report-card"><h4>'+h('Basın & taraftar','Press & fans')+'</h4><p>'+press+'</p><p>'+h('Az süre aldığı için mutsuz','Unhappy with playing time')+': '+(unhappy.length?unhappy.map(esc).join(', '):rev?h('Yok','None'):'—')+'</p></section>'+
+            '<section class="v66-report-card"><h4>'+h('Taraftar gelirleri','Fan revenue')+'</h4>'+income(h('Forma geliri','Shirt income'),r.incomeBreakdown?.shirtIncome)+income(h('Bilet geliri','Ticket income'),r.incomeBreakdown?.ticketIncome)+'</section></div>'+
+            '<details class="v66-report-more"><summary>'+h('Bireysel ödüller & kariyer rekorları','Individual awards & career records')+'</summary><p>'+h('Simülasyon ödülleri (performans eşiği)','Simulated awards (performance thresholds)')+'</p><p>🏅 Ballon d’Or: '+esc(r.careerAwards?.ballon||'—')+'</p><p>👟 '+h('Altın Ayakkabı','Golden Shoe')+': '+esc(r.careerAwards?.goldenBoot||'—')+'</p><p>'+h('Kariyer gol rekoru','Career scoring record')+': '+(top?esc(top.name)+' · '+top.goals:'—')+'</p><p>'+h('En pahalı transfer','Record transfer')+': '+(c.recordTransfer?esc(c.recordTransfer.name)+' · €'+c.recordTransfer.amount+'M':'—')+'</p><p>'+h('Kulüp efsaneleri','Club legends')+': '+(legends.length?legends.map(p=>esc(p.name)).join(', '):'—')+'</p></details></div>';
+        }
+        function quickSubstitutesHtml(k){
+            const choices=KEYS.filter(bk=>bk!=='COACH'&&reserveAt(bk)).map(bk=>{
+                const p=reserveAt(bk),penalty=rolePenalty(p,k),injury=currentInjuries()[playerKey(p.name)]||0;
+                return {bk,p,penalty,injury,ovr:effectiveOvr(p,k)};
+            }).sort((a,b)=>a.penalty-b.penalty||Number(a.injury>0)-Number(b.injury>0)||b.ovr-a.ovr);
+            return '<section class="v66-subs"><h3>'+v6t('Yedeklerle değiştir','Swap with a substitute')+' ('+choices.length+')</h3><p>'+v6t('Uygun mevkiler üstte. Seçtiğin yedek sahaya, mevcut oyuncu kulübeye geçer.','Compatible positions first. The selected substitute enters the lineup and the current player moves to the bench.')+'</p>'+
+            (choices.length?'<div class="v66-sub-list">'+choices.map(({bk,p,penalty,injury,ovr})=>`<div class="v66-sub"><span class="v66-rating ${penalty?'v66-offrole':''}">${ovr}</span><div><b>${v6esc(p.name)}</b><small>${v6esc(compatibleRoleText(p,bk))} · ${p.age} ${v6t('yaş','yrs')} · €${p.sellValue??p.value??0}M</small><small>${penalty?v6t('Mevki uyumsuzluğu','Out of position')+' −'+penalty+' OVR':v6t('Mevkiye uygun','Position fit')}${injury?' · ✚ '+injury+' '+v6t('maç sakat','matches injured'):''}</small></div><button type="button" onclick="quickSwap('${k}','${bk}')" aria-label="${v6esc(v6t('Değiştir: ','Swap: ')+p.name)}">${v6t('Değiştir','Swap')}</button></div>`).join('')+'</div>':'<p>'+v6t('Kullanılabilir yedek oyuncu yok.','No substitutes available.')+'</p>')+'</section>';
+        }
+        function quickSwap(k,bk){
+            if(k==='COACH'||bk==='COACH'||!state.squad[k]||!reserveAt(bk)||state.view!=='manager')return false;
+            if(!moveRoster('bench',bk,'pitch',k))return false;
+            closeQuickPlayer();return true;
         }
         function openQuickPlayer(k){
             if(state.view!=='manager'||!KEYS.includes(k)||k==='COACH')return;
@@ -3162,7 +3238,9 @@ body[data-theme="fixed"]:has(#screen-seasons:not(.hidden)){background-image:radi
             const sale=saleAllowed(p),renew=canRenewContract(p);
             const button=(label,action,cls='',disabled=false)=>'<button class="'+cls+'" '+(disabled?'disabled':'')+' onclick="'+action+'">'+label+'</button>';
             el.innerHTML='<h2>'+v6esc(p.name)+'</h2><div class="v6-quick-details">'+v6t('Yaş','Age')+' '+p.age+' · OVR '+(penalty?effectiveOvr(p,k)+' / '+p.ovr+' (−'+penalty+')':p.ovr)+' · '+v6t('Potansiyel','Potential')+' '+potentialOf(p,k,p.origin==='wonderkid')+'<br>'+v6t('Değer','Value')+' €'+p.value+'M · '+v6t('Sözleşme','Contract')+' '+p.contract+' '+v6t('yıl','years')+'<br>'+v6t('Uyumlu mevkiler','Compatible positions')+': '+v6esc(pos)+'<br>'+v6t('Form','Form')+': '+formLabel(state.midseason?.statMap?.[playerKey(p.name)]?.form??p.form??0)+' · '+v6t('Maaş','Wage')+' €'+wageOf(p)+'M<br>'+v6t('Moral','Morale')+': '+(p.morale==='unhappy'?v6t('Mutsuz','Unhappy'):p.morale==='happy'?v6t('Mutlu','Happy'):v6t('Normal','Normal'))+(currentInjuries()[playerKey(p.name)]>0?'<br><strong style="color:#fca5a5">✚ '+v6t('Sakatlık: ','Injury: ')+currentInjuries()[playerKey(p.name)]+' '+v6t('maç kaldı','matches remaining')+'</strong>':'')+(p.age>=39?'<br><strong style="color:#fdba74">'+v6t('Son sezon — 40 yaşında emekli.','Final season — retires at 40.')+'</strong>':'')+'</div><div class="v6-grid">'+(renew?[2,3].map(y=>button(v6t('Uzat','Renew')+' +'+y+' '+v6t('yıl','years')+' (€'+contractRenewalFee(p,y)+'M)',"renewContract('"+k+"',false,"+y+");openQuickPlayer('"+k+"')",'v6-primary',state.budget<contractRenewalFee(p,y))).join(''):'')+(p.loan?button(v6t('Bonservisi al','Buy permanently')+' (€'+loanPurchasePrice(p)+'M)',"purchaseLoan('"+k+"',false);openQuickPlayer('"+k+"')",'v6-primary',state.budget<loanPurchasePrice(p)):'')+button(v6t('Sat','Sell')+' +€'+p.value+'M',"quickSell('"+k+"')",'v6-danger',!sale)+button(v6t('Kapat','Close'),'closeQuickPlayer()')+'</div>'+(!sale?'<div class="v6-comment">'+v6t('Kiralık veya yeni transfer bu sezon satılamaz.','Loaned or newly signed players cannot be sold this season.')+'</div>':'');
+            el.innerHTML+=quickSubstitutesHtml(k);
             modal.classList.remove('hidden');
+            if('scrollTop' in el)el.scrollTop=0;
         }
         function closeQuickPlayer(){document.getElementById('v6-quick-modal')?.classList.add('hidden');}
         function quickSell(k){if(!saleAllowed(state.squad[k]))return;closeQuickPlayer();sellPlayer(k);}
@@ -3415,23 +3493,85 @@ body[data-theme="fixed"]:has(#screen-seasons:not(.hidden)){background-image:radi
         }
         function loadSlot(n){const previous=activeSaveSlot();setSaveSlot(n);if(!loadGame()){setSaveSlot(previous);renderSaveBanner();}}
         function deleteSlot(n){if(!localizedConfirm(v6t('Kayıt '+n+' silinsin mi?','Delete career slot '+n+'?')))return;try{localStorage.removeItem(slotKey(n));}catch{}renderSaveBanner();}
+        // Legacy signed contracts retain their exact original amounts and conditions.
         const V62_SPONSORS=[{id:'stable',tr:'Güvenli anlaşma',en:'Guaranteed deal',base:11,bonus:0},{id:'league',tr:'Lig başarısı',en:'League success',base:6,bonus:12},{id:'europe',tr:'Kupa hedefi',en:'Cup ambition',base:5,bonus:15}];
-        function sponsorOffer(){return V62_SPONSORS.find(s=>s.id===state.sponsor)||V62_SPONSORS[0];}
+        const V67_SPONSOR_TYPES=[
+            {key:'cash',group:'cash',sector:'Capital',tr:'Peşin nakit',en:'Upfront cash',advance:5,end:0,bonus:0,target:'none'},
+            {key:'retail',group:'balanced',sector:'Retail',tr:'Ticari ortaklık',en:'Commercial partnership',advance:3,end:6,bonus:0,target:'none'},
+            {key:'transport',group:'balanced',sector:'Mobility',tr:'Üst yarı hedefi',en:'Top-half target',advance:3,end:4,bonus:7,target:'topHalf'},
+            {key:'media',group:'balanced',sector:'Media',tr:'İlk 6 hedefi',en:'Top-six target',advance:2,end:5,bonus:10,target:'top6'},
+            {key:'tech',group:'balanced',sector:'Tech',tr:'İlk 4 hedefi',en:'Top-four target',advance:3,end:4,bonus:13,target:'top4'},
+            {key:'energy',group:'ambitious',sector:'Energy',tr:'Podyum hedefi',en:'Top-three target',advance:1,end:5,bonus:17,target:'top3'},
+            {key:'sport',group:'ambitious',sector:'Sports',tr:'Lig şampiyonluğu',en:'League title',advance:2,end:4,bonus:23,target:'leagueTitle'},
+            {key:'finance',group:'ambitious',sector:'Finance',tr:'Yerel kupa hedefi',en:'Domestic cup target',advance:2,end:3,bonus:19,target:'domesticCup'},
+            {key:'travel',group:'ambitious',sector:'Travel',tr:'Avrupa şampiyonluğu',en:'European title',advance:1,end:5,bonus:26,target:'europeTitle'},
+            {key:'connect',group:'ambitious',sector:'Connect',tr:'Çifte kupa bonusu',en:'Double trophy bonus',advance:2,end:4,bonus:28,target:'double'}
+        ];
+        const V67_SPONSOR_NAMES=['Asteron','Velora','Nivaro','Orvexa','Solvian','Trivento','Meridian Vale','Auralis','Novaris','Lunetra'];
+        // 10 distinct deal families × 10 pricing/brand variants = 100 fictional offers.
+        const V67_SPONSORS=V67_SPONSOR_TYPES.flatMap((t,i)=>V67_SPONSOR_NAMES.map((n,j)=>({...t,id:'s67-'+i+'-'+j,name:n+' '+t.sector,advance:t.advance+(t.group==='cash'?j%5:j%3),end:t.end+(t.group==='cash'?0:Math.floor(j/3)),bonus:t.bonus?t.bonus+j%5:0})));
+        function v67SponsorScale(){return (state.year<2012?.7:state.year<2024?.85:1)*Math.max(.72,Math.min(1.25,.78+expectedIncome()/100));}
+        function generateSponsorOffers(){
+            const seen=state.career.sponsorSeen||[],scale=v67SponsorScale(),offers=[];
+            for(const group of ['cash','balanced','ambitious']){
+                let eligible=V67_SPONSORS.filter(t=>t.group===group&&(t.target!=='europeTitle'||state.euroCompetition));
+                let pool=eligible.filter(t=>!seen.includes(t.id));if(!pool.length)pool=eligible.filter(t=>!seen.slice(-12).includes(t.id));if(!pool.length)pool=eligible;
+                const sp=pool[Math.floor(Math.random()*pool.length)],boon=group==='cash'?(state.sponsorBoon||0):0;
+                offers.push({...sp,revision:67,advance:money((sp.advance+boon)*scale),end:money(sp.end*scale),bonus:money(sp.bonus*scale),boon:money(boon*scale)});
+            }
+            state.career.sponsorSeen=[...seen,...offers.map(x=>x.id)].slice(-100);
+            return offers;
+        }
+        function sponsorOffer(){return state.sponsorTerms||state.sponsorOffers?.find(s=>s.id===state.sponsor)||V62_SPONSORS.find(s=>s.id===state.sponsor)||V62_SPONSORS[0];}
+        function sponsorTargetMet(sp,r){
+            const rank=Number(r.rank)||999;
+            switch(sp.target){
+                case 'none':return false;
+                case 'topHalf':return rank<=Math.ceil(leagueNames().length/2);
+                case 'top6':return rank<=6;
+                case 'top4':return rank<=4;
+                case 'top3':return rank<=3;
+                case 'leagueTitle':return rank===1;
+                case 'domesticCup':return !!r.cupChampion;
+                case 'europeTitle':return !!r.euroChampion;
+                case 'double':return Number(rank===1)+Number(!!r.cupChampion)+Number(!!r.euroChampion)>=2;
+                default:return false;
+            }
+        }
         function sponsorIncome(r){
-            const sp=state.sponsorTerms||sponsorOffer(),scale=state.year<2012?.7:state.year<2024?.85:1;
+            const sp=sponsorOffer();
+            if(sp.revision===67)return state.sponsorLocked?money(sp.end+(sponsorTargetMet(sp,r)?sp.bonus:0)):0;
+            if(state.sponsorOffers&&!state.sponsorLocked&&!state.sponsor)return 0;
+            const scale=state.year<2012?.7:state.year<2024?.85:1;
             return Math.max(0,money((sp.base+(sp.id==='stable'?(sp.boon||0):sp.id==='league'&&r.rank<=3?sp.bonus:sp.id==='europe'&&(r.euroChampion||r.cupChampion)?sp.bonus:0))*scale-(state.sponsorAdvance||0)));
         }
-
         function chooseSponsor(id){
-            if(state.view!=='manager'||state.midseason||state.sponsorLocked||!V62_SPONSORS.some(s=>s.id===id))return false;
-            state.undo=null;state.sponsor=id;state.sponsorLocked=true;state.sponsorTerms={...sponsorOffer(),boon:id==='stable'?(state.sponsorBoon||0):0};
-            if(id==='stable'){state.sponsorAdvance=money((state.sponsorTerms.base+state.sponsorTerms.boon)*(state.year<2012?.7:state.year<2024?.85:1));state.budget=money(state.budget+state.sponsorAdvance);}
-            updateTopStats();saveGame();showToast((id==='stable'&&state.sponsorTerms.boon?v6t('Özel başkan destekli sponsorluk imzalandı! ','Special chairman-backed sponsor signed! '):v6t('Sponsorluk anlaşması imzalandı. ','Sponsorship signed. '))+(id==='stable'?'+€'+state.sponsorAdvance+'M':''),'success');return true;
+            if(state.view!=='manager'||state.midseason||state.sponsorLocked)return false;
+            const sp=state.sponsorOffers?.find(s=>s.id===id);if(!sp)return false;
+            state.undo=null;state.sponsor=id;state.sponsorLocked=true;state.sponsorTerms={...sp};
+            state.sponsorAdvance=sp.advance;state.budget=money(state.budget+sp.advance);
+            updateTopStats();saveGame();showToast((sp.boon?v6t('Özel başkan destekli sponsorluk imzalandı! ','Special chairman-backed sponsor signed! '):v6t('Sponsorluk anlaşması imzalandı. ','Sponsorship signed. '))+(sp.advance?'+€'+sp.advance+'M':''),'success');return true;
+        }
+        function sponsorTargetLabel(sp){
+            const labels={none:['Koşulsuz','No target'],topHalf:['Ligi puan tablosunun üst yarısında bitir','Finish in the top half'],top6:['Ligi ilk 6 içinde bitir','Finish in the top six'],top4:['Ligi ilk 4 içinde bitir','Finish in the top four'],top3:['Ligi ilk 3 içinde bitir','Finish in the top three'],leagueTitle:['Lig şampiyonu ol','Win the league'],domesticCup:['Yerel kupayı kazan','Win the domestic cup'],europeTitle:['Avrupa kupasını kazan','Win a European trophy'],double:['Lig, yerel kupa ve Avrupa kupasından en az ikisini kazan','Win at least two of the league, domestic cup and European cup']};
+            return v6t(...(labels[sp.target]||labels.none));
+        }
+        function sponsorCardsHtml(locked){
+            if(locked&&!state.sponsorLocked)return '<p class="v67-sponsor-note">'+v6t('Bu sezon anlaşma imzalanmadı. Yeni teklifler yaz döneminde gelecek.','No deal signed this season. New offers arrive in the summer.')+'</p>';
+            const choices=locked?[sponsorOffer()]:(state.sponsorOffers||[]);
+            return '<div class="v67-sponsors">'+choices.map(sp=>{
+                const scale=state.year<2012?.7:state.year<2024?.85:1;
+                const modern=sp.revision===67,advance=modern?sp.advance:(sp.id==='stable'?money((sp.base+(sp.boon||0))*scale):0),end=modern?sp.end:(sp.id==='stable'?0:money(sp.base*scale)),bonus=modern?sp.bonus:money(sp.bonus*scale);
+                const label=modern?sponsorTargetLabel(sp):sp.id==='league'?v6t('Ligi ilk 3 içinde bitir','Finish in the top three'):sp.id==='europe'?v6t('Avrupa veya yerel kupayı kazan','Win a European or domestic cup'):v6t('Koşulsuz','No target');
+                const moneyRow=(t,e,v)=>'<div><dt>'+v6t(t,e)+'</dt><dd>€'+v+'M</dd></div>';
+                return '<article class="v67-sponsor '+(locked?'v67-signed':'')+'"><header>'+v6esc(sp.name||v6t(sp.tr||'Sponsorluk',sp.en||'Sponsorship'))+'</header><div class="v67-kind">'+v6t(sp.tr||'Anlaşma',sp.en||'Deal')+'</div>'+(sp.boon?'<div class="v67-rare">⭐ '+v6t('Özel başkan desteği','Special chairman support')+'</div>':'')+'<dl>'+moneyRow('Peşin nakit','Upfront cash',advance)+moneyRow('Sezon sonu garanti','Guaranteed at season end',end)+moneyRow('Hedef bonusu','Target bonus',bonus)+'</dl><div class="v67-target">'+v6esc(label)+'</div><div class="v67-total">'+v6t('Azami toplam','Maximum total')+': €'+money(advance+end+bonus)+'M</div>'+(locked?'<b style="color:#86efac">✓ '+v6t('İmzalandı','Signed')+'</b>':'<button onclick="chooseSponsor(\''+sp.id+'\')">'+v6t('Anlaşmayı imzala','Sign deal')+'</button>')+'</article>';
+            }).join('')+'</div><p class="v67-sponsor-note">'+(locked?v6t('Sezon bitene kadar değiştirilemez.','Locked until the end of the season.'):v6t('Üç tekliften birini imzala. Koşullu bonuslar yalnızca hedef gerçekleşirse ödenir.','Sign one of three offers. Target bonuses are paid only if the condition is met.'))+'</p>';
         }
 
         function initSeasonExtras(){
             if(state.sponsorBoon==null)state.sponsorBoon=Math.random()<.065?6+Math.floor(Math.random()*7):0;
-            if(state.sponsorLocked&&!state.sponsorTerms){const old={stable:[7,0],league:[4,8],europe:[3,11]}[state.sponsor]||[7,0];state.sponsorTerms={id:state.sponsor||'stable',base:old[0],bonus:old[1],boon:0};}
+            if(state.sponsorLocked&&!state.sponsorTerms){const old={stable:[7,0],league:[4,8],europe:[3,11]}[state.sponsor]||[7,0],legacy=V62_SPONSORS.find(x=>x.id===state.sponsor)||V62_SPONSORS[0];state.sponsorTerms={...legacy,base:old[0],bonus:old[1],boon:0};}
+            if(!state.sponsorOffers&&!state.sponsorLocked&&!state.midseason&&!state.simulated)state.sponsorOffers=generateSponsorOffers();
             state.career.rivals ||= {};
             state.career.aiSignings ||= [];
             state.loanOut ||= [];
@@ -3561,8 +3701,7 @@ body[data-theme="fixed"]:has(#screen-seasons:not(.hidden)){background-image:radi
             const injuredText=injuriesNow.map(([id,n])=>{const p=[...Object.values(state.squad),...KEYS.map(k=>reserveAt(k))].find(p=>p&&playerKey(p.name)===id);return v6esc(p.name)+' · '+n+' '+v6t('maç kaldı','matches remaining');}).join('<br>');
             const locked=Boolean(state.sponsorLocked||m);
             el.innerHTML='<div class="v62-heading">'+phase+'</div>'+winter+
-              panel('sponsor')+'<summary>'+v6t('Sponsorluk','Sponsorship')+' ('+(locked?1:3)+')'+(locked?' · '+v6t(sponsorOffer().tr,sponsorOffer().en)+' ✓':'')+'</summary>'+
-              V62_SPONSORS.map(raw=>{const sp=state.sponsorLocked&&state.sponsorTerms?.id===raw.id?{...raw,...state.sponsorTerms}:raw;return '<div class="v62-row">'+v6t(sp.tr,sp.en)+' · €'+money((sp.base+(sp.id==='stable'?(state.sponsorLocked?(state.sponsorTerms?.boon||0):(state.sponsorBoon||0)):0))*(state.year<2012?.7:state.year<2024?.85:1))+'M'+(sp.id==='stable'&&(state.sponsorLocked?(state.sponsorTerms?.boon||0):state.sponsorBoon)?' · ⭐ '+v6t('Özel başkan desteği','Special chairman support'):'')+(sp.bonus?' + '+v6t('hedef bonusu','target bonus')+' €'+money(sp.bonus*(state.year<2012?.7:state.year<2024?.85:1))+'M':' · '+v6t('peşin','upfront'))+' '+(locked?(sp.id===sponsorOffer().id?'<b>✓ '+v6t('İmzalandı','Signed')+'</b>':''):'<button onclick="chooseSponsor(\''+sp.id+'\')">'+v6t('Seç','Choose')+'</button>')+'</div>';}).join('')+'</details>'+
+              panel('sponsor')+'<summary>'+v6t('Sponsorluk','Sponsorship')+' ('+(locked?(state.sponsorLocked?1:0):(state.sponsorOffers||[]).length)+')'+(state.sponsorLocked?' · '+v6esc(sponsorOffer().name||v6t(sponsorOffer().tr||'İmzalandı',sponsorOffer().en||'Signed'))+' ✓':'')+'</summary>'+sponsorCardsHtml(locked)+'</details>'+
               panel('offers')+'<summary>'+v6t('Gelen transfer teklifleri','Incoming bids')+' ('+state.seasonOffers.filter(o=>o.status==='open').length+')</summary>'+(offers||v6t('Bekleyen teklif yok.','No pending bids.'))+'</details>'+
               panel('academy')+'<summary>'+v6t('Altyapı ve kiralık oyuncular','Academy and loans')+' ('+(state.academyPool.length+state.loanReturns.length+state.loanOut.length)+')</summary>'+prospects(state.academyPool,false)+prospects(state.loanReturns,true)+(state.loanOut.map(x=>'<div>'+v6esc(x.player.name)+' → '+v6esc(x.club)+' · '+v6t('Sezon sonu döner','Returns at season end')+'</div>').join('')||'')+'</details>'+
               panel('rivals')+'<summary>'+v6t('Rakip transferleri','Rival transfers')+' ('+sg.length+')</summary>'+(signings||'—')+'</details>'+
@@ -3798,7 +3937,7 @@ body[data-theme="fixed"]:has(#screen-seasons:not(.hidden)){background-image:radi
         }
         function renderSimulation(r){
             renderBoardObjectives(r);
-            renderTrophyMuseum(r);renderCareerReport(r);const extras=document.getElementById('v62-report-extras');const derbies=derbySummary(r.matches);if(extras)extras.innerHTML='<b>'+v6t('Ek sezon gelirleri','Additional season income')+'</b> · '+v6t('Sponsorluk','Sponsor')+' €'+(money((r.incomeBreakdown?.sponsorPrize||0)+(r.sponsorAdvance||0)))+'M'+(r.sponsorAdvance?' ('+v6t('peşin','upfront')+' €'+r.sponsorAdvance+'M)':'')+' · '+v6t('Ocak bütçesi','January grant')+' €'+(r.winterGrant||0)+'M'+(r.superResults||[]).map(x=>'<div>'+v6esc(x.name)+' · '+v6esc(x.opponent)+' · '+v6esc(x.result)+(x.ok?' 🏆':'')+'</div>').join('');
+            renderTrophyMuseum(r);renderCareerReport(r);const extras=document.getElementById('v62-report-extras');const derbies=derbySummary(r.matches);if(extras)extras.innerHTML='<b>'+v6t('Ek sezon gelirleri','Additional season income')+'</b> · '+v6t('Sponsorluk','Sponsor')+' €'+(money((r.incomeBreakdown?.sponsorPrize||0)+(r.sponsorAdvance||0)))+'M'+(r.sponsorAdvance?' ('+v6t('peşin','upfront')+' €'+r.sponsorAdvance+'M)':'')+' · '+v6t('Ocak bütçesi','January grant')+' €'+(r.winterGrant||0)+'M';
             const loanWarning=document.getElementById('loan-report-warning');
             const loans=[...Object.values(state.squad),...KEYS.map(k=>reserveAt(k))].filter(p=>p?.loan&&(p.contract??1)<=1);
             loanWarning.classList.toggle('hidden',!loans.length);loanWarning.textContent=loans.length?'Gelecek sezonda kulüplerine dönecek kiralıklar: '+loans.map(p=>p.name).join(', ')+'.':'';
@@ -3819,8 +3958,50 @@ body[data-theme="fixed"]:has(#screen-seasons:not(.hidden)){background-image:radi
             document.getElementById('sim-league-tbody').innerHTML=r.league.map((t,i)=>`<tr class="border-b border-white/10 ${t.user?'bg-fbYellow/15 font-bold':'text-slate-300'}"><td class="p-2">${i+1}</td><td class="p-2">${t.name}${t.user?' (Sen)':''}${t.deduction?' <span class="text-rose-300 text-[10px]">(-'+t.deduction+' puan)</span>':''}</td>${[t.played,t.w,t.d,t.l,t.gf-t.ga,t.pts].map(n=>`<td class="p-2 text-center">${n}</td>`).join('')}</tr>`).join('');
             const resultCard=x=>`<div class="p-3 rounded-xl border ${x.ok?'bg-emerald-950/40 border-emerald-400/35':'bg-rose-950/40 border-rose-400/35'} text-xs"><div class="font-bold text-white">${x.stage} · ${x.opponent}</div><div>${x.result}</div></div>`;
             document.getElementById('sim-europe-list').innerHTML=r.euro.map(resultCard).join('')||'<div class="text-xs text-slate-400 p-3 border border-white/10 rounded-xl">Bu sezon Avrupa kupalarına katılmadın.</div>';
+            renderSuperResults(r);
             document.getElementById('match-history').innerHTML='<strong>'+cupTitle+'</strong>'+r.cups.map(resultCard).join('')+'<strong>Oynanan maçlar</strong>'+r.matches.map(m=>`<div class="p-1.5 border-b border-white/10">${m.competition==='Lig'?leagueTitle:m.competition} · ${m.home} <b>${m.g1}-${m.g2}</b> ${m.away}</div>`).join('');
-            document.getElementById('player-season-stats-box').innerHTML=`<table class="stat-table text-xs text-left"><thead><tr><th>Oyuncu</th><th title="Maç">M</th><th title="Gol">G</th><th title="Asist">A</th></tr></thead><tbody>${r.stats.slice().sort((a,b)=>b.apps-a.apps||b.goals-a.goals||b.assists-a.assists).map(p=>`<tr><td class="stat-name"><strong>${p.code} · ${p.name}</strong> <span class="text-slate-400">(${p.ovr})</span><div class="text-[10px] text-amber-300">${p.awards.join(' · ')}${p.growth?(' · '+(p.growth>0?'+':'')+p.growth+' OVR'):''}</div></td><td>${p.apps}</td><td>${p.goals}</td><td>${p.assists}</td></tr>`).join('')}</tbody></table>`;
+            renderSeasonStats(r);
+        }
+
+        let v66StatsSort='lineup',v66StatsResult=null;
+        function orderedSeasonStats(r,sort='lineup'){
+            const stats=r.stats||[],byName=new Map(stats.map(p=>[playerKey(p.name),p])),seen=new Set(),rows=[];
+            function add(player,group,code){
+                if(!player)return;const id=playerKey(player.name),st=byName.get(id);
+                if(!st||seen.has(id))return;seen.add(id);rows.push({p:st,group,code:code||st.code});
+            }
+            for(const pos of state.positions||[])if(pos.key!=='COACH')add(state.squad[pos.key],'xi',pos.code);
+            for(const pos of state.positions||[])if(pos.key!=='COACH'){const p=reserveAt(pos.key);add(p,'bench',p?.naturalCode||p?.posCode||pos.code);}
+            for(const p of stats)add(p,'other',p.code);
+            if(['apps','goals','assists'].includes(sort))rows.sort((a,b)=>(b.p[sort]||0)-(a.p[sort]||0));
+            return rows;
+        }
+        function setSeasonStatsSort(sort){
+            if(!state.result||!['lineup','apps','goals','assists'].includes(sort))return;
+            v66StatsSort=v66StatsSort===sort?'lineup':sort;renderSeasonStats(state.result);
+            document.getElementById('v66-stat-'+sort)?.focus?.();
+        }
+        function renderSeasonStats(r){
+            const box=document.getElementById('player-season-stats-box');if(!box)return;
+            if(v66StatsResult!==r){v66StatsSort='lineup';v66StatsResult=r;}
+            const sort=v66StatsSort, rows=orderedSeasonStats(r,sort);
+            const headers=[['lineup',v6t('Oyuncu','Player'),v6t('Kadro sırası','Lineup order')],['apps','M',v6t('Maç','Matches')],['goals','G',v6t('Gol','Goals')],['assists','A',v6t('Asist','Assists')]];
+            const labels={xi:v6t('İLK 11','STARTING XI'),bench:v6t('YEDEKLER','SUBSTITUTES'),other:v6t('SEZON İÇİNDE AYRILANLAR','DEPARTED DURING SEASON')};
+            let last=null;
+            box.innerHTML='<table class="stat-table text-xs text-left" data-keep-language><thead><tr>'+headers.map(([key,label,title])=>`<th scope="col" ${sort===key?'aria-sort="'+(key==='lineup'?'other':'descending')+'"':''}><button type="button" id="v66-stat-${key}" class="v66-sort" title="${title}" aria-label="${title}" onclick="setSeasonStatsSort('${key}')">${label}${sort===key&&key!=='lineup'?' ↓':''}</button></th>`).join('')+'</tr></thead><tbody>'+rows.map(({p,group,code})=>{
+                const section=sort==='lineup'&&last!==group?'<tr class="v66-group"><td colspan="4">'+labels[group]+'</td></tr>':'';last=group;
+                return section+`<tr data-stat-player="${v6esc(p.name)}"><td class="stat-name"><strong>${v6esc(tr(code))} · ${v6esc(p.name)}</strong> <span class="text-slate-400">(${p.ovr})</span><div class="text-[10px] text-amber-300">${v6esc((p.awards||[]).map(tr).join(' · '))}${p.growth?(' · '+(p.growth>0?'+':'')+p.growth+' OVR'):''}</div></td><td>${p.apps}</td><td>${p.goals}</td><td>${p.assists}</td></tr>`;
+            }).join('')+'</tbody></table>';
+        }
+        function renderSuperResults(r){
+            const box=document.getElementById('v66-super-results');if(!box)return;
+            const results=r.superResults||[];box.classList.toggle('hidden',!results.length);
+            box.innerHTML=results.length?'<h5 class="v66-super-heading">'+v6t('Süper Kupa Maçları','Super Cup Matches')+'</h5>'+results.map(x=>{
+                const name=x.name==='UEFA Süper Kupa'?v6t('UEFA Süper Kupa','UEFA Super Cup'):tr(x.name);
+                const score=Number.isFinite(x.g1)&&Number.isFinite(x.g2)?x.g1+'–'+x.g2:String(x.result||'').split(' • ')[0];
+                const pens=String(x.result||'').includes('pen.')?' · '+v6t('Penaltılar','Penalties'):'';
+                return `<div class="v66-super-row"><b>${v6esc(name)}</b><div>${v6esc(state.season.club)} <b>${v6esc(score)}</b> ${v6esc(x.opponent)}${pens}</div><span class="${x.ok?'v66-win':'v66-loss'}">${x.ok?v6t('🏆 Şampiyon','🏆 Champion'):v6t('Mağlubiyet','Defeat')}</span></div>`;
+            }).join(''):'';
         }
 
         function copyFinalSquad() {
@@ -4366,7 +4547,7 @@ body[data-theme="fixed"]:has(#screen-seasons:not(.hidden)){background-image:radi
         function setGameLanguage(lang){
             if(!['tr','en'].includes(lang))return;
             gameLanguage=lang;try{localStorage.setItem('tyy-language',lang);}catch{}
-            updateLanguageButtons();renderClubSwitcher();renderLanding();if(!state.season)renderSaveBanner();if(state.season){renderCareerHub();renderSeasonExtras();if(state.simulated&&state.result&&!state.finalWatchPending)renderCareerReport(state.result);if(state.finalWatchPending&&!v6Replay)showFinalChoice();if(state.view==='manager')renderPitch();}localizeDOM();
+            updateLanguageButtons();renderClubSwitcher();renderLanding();if(!state.season)renderSaveBanner();if(state.season){renderCareerHub();renderSeasonExtras();if(state.simulated&&state.result&&!state.finalWatchPending){renderCareerReport(state.result);renderSeasonStats(state.result);renderSuperResults(state.result);}if(state.finalWatchPending&&!v6Replay)showFinalChoice();if(state.view==='manager')renderPitch();}localizeDOM();
         }
         const coreInit=init;
         window.onload=function(){
