@@ -366,6 +366,15 @@ body[data-theme="fixed"]:has(#screen-seasons:not(.hidden)){background-image:radi
 .v67-sponsor.v67-signed{border-color:#36af85}.v67-sponsor .v67-rare{color:#fde68a}
 .v67-sponsor-note{color:#94a3b8;font-size:11px;margin-top:5px}
 @media(max-width:700px){.v67-sponsors{grid-template-columns:1fr}.v67-sponsor button{min-height:40px}}
+
+/* v6.8.1 — Preserve landing geometry when switching between every club. */
+#screen-landing .landing-hero-content{max-width:860px;min-width:0}
+#screen-landing #landing-subtitle{width:100%;min-width:0;min-height:1.25em;display:flex;align-items:center;justify-content:center;text-align:center}
+@media(max-width:700px){#screen-landing #landing-subtitle{min-height:2.5em}}
+/* Reserve the same name area on compact screens; do not resize the logo or bar. */
+@media(max-width:360px){
+  body:has(#screen-landing:not(.hidden)) .portal-top #site-main-title .brand-club{min-height:3.36em;display:flex;align-items:center}
+}
 </style></head>
 <body data-club="FB" class="font-sans antialiased selection:bg-fbYellow selection:text-fbNavy">
     <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
@@ -1869,8 +1878,8 @@ body[data-theme="fixed"]:has(#screen-seasons:not(.hidden)){background-image:radi
             document.getElementById('landing-club-title').textContent=v6t('KULÜP SEÇİMİ','CHOOSE YOUR CLUB');document.getElementById('landing-hint').textContent=v6t('İstediğin takımla kariyerine başla, tarihi baştan yaz.','Start your career with any club and rewrite history.');
             document.getElementById('landing-clubs').innerHTML=Object.entries(CLUBS).map(([code,c])=>'<button class="landing-club" data-team="'+code+'" aria-pressed="'+(currentClub===code)+'" onclick="selectLandingClub(\''+code+'\')"><img width="43" height="44" src="'+HOME_LOGOS[code]+'" alt=""><span>'+v6esc(c.name.toUpperCase())+'</span></button>').join('');
             document.getElementById('landing-save-title').innerHTML='<i class="fa-solid fa-folder-open"></i> '+v6t('Kayıt Dosyaları','Career Saves');
-            document.getElementById('landing-update-title').innerHTML='<i class="fa-solid fa-bullhorn"></i> '+v6t('Son Güncellemeler','Latest Updates')+' <small style="margin-left:auto;color:var(--club-accent)">v6.8</small>';
-            document.getElementById('landing-update-list').innerHTML=[v6t('Dinamik potansiyel: düzenli forma, gelişim ve 98 OVR sınırı.','Dynamic potential: regular starts, development and a 98 OVR cap.'),v6t('Altın Çocuk altyapı kartları ve Türkçe sponsorluklar.','Golden Boy academy cards and localized sponsorships.'),v6t('Tutarlı yıldız transferleri, etkili takım kimyası ve daha sabit arayüz.','Consistent marquee transfers, stronger chemistry and more stable layout.')].map(x=>'<li>'+x+'</li>').join('');
+            document.getElementById('landing-update-title').innerHTML='<i class="fa-solid fa-bullhorn"></i> '+v6t('Son Güncellemeler','Latest Updates')+' <small style="margin-left:auto;color:var(--club-accent)">v6.8.1</small>';
+            document.getElementById('landing-update-list').innerHTML=[v6t('Dinamik potansiyel: düzenli forma, gelişim ve 98 OVR sınırı.','Dynamic potential: regular starts, development and a 98 OVR cap.'),v6t('Altın Çocuk altyapı kartları ve Türkçe sponsorluklar.','Golden Boy academy cards and localized sponsorships.'),v6t('Tutarlı yıldız transferleri, etkili takım kimyası ve daha sabit arayüz.','Consistent marquee transfers, stronger chemistry and more stable layout.'),v6t('Kulüp seçerken ana sayfanın boyutu sabit kalır.','Home page stays the same size when switching clubs.')].map(x=>'<li>'+x+'</li>').join('');
             document.getElementById('back-landing').textContent=v6t('← Ana Sayfaya Dön','← Back to Home');document.getElementById('nav-landing').innerHTML='<i class="fa-solid fa-house"></i> <span>'+v6t('Ana Sayfa','Home')+'</span>';applyLandingTheme();
         }
         function selectLandingClub(code){if(!CLUBS[code]||state.season)return;currentClub=code;try{localStorage.setItem('tyy-home-club',code);}catch{}renderClubSwitcher();renderLanding();renderSeasonsScreen();}
