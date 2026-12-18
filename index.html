@@ -74,6 +74,38 @@
         .landing-club{border-width:2px!important}
         .landing-feature i,.site-nav-btn i{display:inline-block;flex-shrink:0;text-align:center;min-width:1em}
         .roster-drag[data-v6-player]{min-height:67px}
+
+        /* Mobile pitch: reserve status space for every player. Never clip the keeper. */
+        .football-pitch{--pitch-card-h:76px;--pitch-pad:8px;--pitch-gap:4px;--pitch-rows:5;min-height:calc(var(--pitch-rows)*var(--pitch-card-h) + (var(--pitch-rows) - 1)*var(--pitch-gap) + 2*var(--pitch-pad) + 4px);padding:var(--pitch-pad)!important;row-gap:var(--pitch-gap);box-sizing:border-box}
+        .football-pitch[data-pitch-rows="4"]{--pitch-rows:4}
+        .football-pitch > div{flex:0 0 var(--pitch-card-h);min-height:var(--pitch-card-h);padding-top:0!important;padding-bottom:0!important;min-width:0}
+        .football-pitch > div > div{min-width:0;max-width:100%}
+        .football-pitch .pitch-card{display:grid;grid-template-rows:15px 14px 15px 12px;gap:2px;align-content:center;box-sizing:border-box;width:min(100%,82px);height:var(--pitch-card-h);min-height:var(--pitch-card-h);max-height:var(--pitch-card-h);padding:4px!important;border-width:1px;overflow:hidden;flex:none}
+        .football-pitch .pitch-card.loan-player-card,.football-pitch .pitch-card.v61-wrong,.football-pitch .pitch-card.retiring-player{border-width:2px}
+        .football-pitch .pitch-card.scale-105{transform:none}
+        .football-pitch .pitch-card .pitch-score{display:flex;align-items:center;justify-content:space-between;gap:1px;min-width:0;white-space:nowrap;padding:0}
+        .football-pitch .pitch-score span{min-width:0;line-height:1.1;white-space:nowrap}
+        .football-pitch .pitch-score span:last-child{overflow:hidden;text-overflow:ellipsis}
+        .football-pitch .pitch-name{min-width:0;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:14px}
+        .football-pitch .pitch-meta{display:flex;align-items:center;justify-content:center;gap:2px;margin:0;min-width:0;white-space:nowrap;line-height:12px;letter-spacing:0}
+        .football-pitch .pitch-meta .v6-quick{min-width:14px;min-height:15px;flex:none;font-size:12px}
+        .football-pitch .pitch-status{display:flex;justify-content:center;align-items:center;gap:2px;min-width:0;white-space:nowrap;overflow:hidden;line-height:12px;height:12px}
+        .football-pitch .pitch-status span{font-size:8px;line-height:11px;white-space:nowrap;padding:0 2px;letter-spacing:0;min-width:0;text-overflow:ellipsis;overflow:hidden}
+        .football-pitch .pitch-status .loan-marker{flex:none}
+        .football-pitch .pitch-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;box-sizing:border-box;width:min(100%,82px);height:var(--pitch-card-h);min-height:var(--pitch-card-h);padding:3px!important;overflow:hidden}
+        @media(max-width:639px){
+          .football-pitch{--pitch-card-h:72px;--pitch-pad:6px;--pitch-gap:4px}
+          .football-pitch .pitch-card,.football-pitch .pitch-empty{width:min(100%,68px);padding:3px!important}
+          .football-pitch > div.grid-cols-4,.football-pitch > div.grid-cols-5{padding-left:0!important;padding-right:0!important;column-gap:3px}
+          .football-pitch .pitch-card .pitch-score span{font-size:9px}
+          .football-pitch .pitch-card .pitch-name{font-size:10px}
+          .football-pitch > div.grid-cols-5 .pitch-card{padding:2px!important;border-radius:9px}
+          .football-pitch > div.grid-cols-5 .pitch-score span{font-size:8px;padding-inline:2px}
+          .football-pitch > div.grid-cols-5 .pitch-name{font-size:9px}
+          .football-pitch > div.grid-cols-5 .pitch-meta{gap:0}
+          .football-pitch > div.grid-cols-5 .pitch-status span{font-size:7px;padding-inline:1px}
+        }
+
         body {
             background-color: #040b18;
             background-image:
@@ -2234,6 +2266,7 @@ const V7_NEW_CLUBS=Object.fromEntries(V7_CLUB_ARCHIVE.map(([code,club,place,colo
 
             const defRow=document.getElementById('row-def');
             const shape=state.season.formation;
+            document.getElementById('pitch-container').dataset.pitchRows=['4-3-3','4-4-2','3-5-2'].includes(shape)?'4':'5';
             defRow.className='relative z-10 grid grid-cols-4 gap-1 items-center px-0.5';
             moveTo(defRow,['LB','CB1','CB2','RB']);
             if(shape==='4-4-2'||shape==='3-5-2'){
@@ -2335,20 +2368,21 @@ const V7_NEW_CLUBS=Object.fromEntries(V7_CLUB_ARCHIVE.map(([code,club,place,colo
                     if(player.academy&&potentialOf(player,pos.key)>85){cardBg='v68-golden';ovrBadge='bg-yellow-300 text-fbNavy';} if(player.loan){cardBg='loan-player-card';ovrBadge='loan-ovr';} const wrong=rolePenalty(player,pos.key);if(wrong){cardBg='v61-wrong';ovrBadge='v61-wrong-badge';}
                     const selectedRing = isSelected ? 'ring-2 ring-fbYellow scale-105 border-fbYellow' : 'hover:scale-105';
                     slotEl.innerHTML = `
-                        <div draggable="true" ondragstart="startRosterDrag(event,'pitch','${pos.key}')" onclick="selectSlot('${pos.key}')" data-v6-player="${pos.key}" class="roster-drag w-[68px] sm:w-[82px] rounded-xl border ${player.age>=39?'retiring-player':''} ${cardBg} ${selectedRing} p-1.5 text-center shadow-lg cursor-pointer transition-all" ${player.loan?'title="Kiralık • Sözleşme sonunda ayrılır."':''}>
-                            <div class="flex items-center justify-between gap-0.5 px-0.5">
+                        <div draggable="true" ondragstart="startRosterDrag(event,'pitch','${pos.key}')" onclick="selectSlot('${pos.key}')" data-v6-player="${pos.key}" class="roster-drag pitch-card w-[68px] sm:w-[82px] rounded-xl border ${player.age>=39?'retiring-player':''} ${cardBg} ${selectedRing} p-1.5 text-center shadow-lg cursor-pointer transition-all" ${player.loan?'title="Kiralık • Sözleşme sonunda ayrılır."':''}>
+                            <div class="pitch-score flex items-center justify-between gap-0.5 px-0.5">
                                 <span class="text-[10px] font-extrabold px-1 rounded ${ovrBadge}">${effectiveOvr(player,pos.key)}</span>
                                 <span class="text-[9px] font-bold text-emerald-300">€${player.value}M</span>
                             </div>
-                            <div class="text-[10px] sm:text-[11px] font-bold text-white truncate mt-1 leading-tight">${shortenName(player.name)}</div>
-                            <div class="text-[8px] font-bold uppercase tracking-wider text-slate-400 mt-0.5">${pos.code}${player.loan?' <span class="loan-marker">KİRALIK</span>':canRenewContract(player)?' <span class="text-amber-300" title="Sözleşmesinin son yılı">• 1Y</span>':''} <button class="v6-quick" aria-label="${v6t('Oyuncu işlemleri','Player actions')}" onclick="event.stopPropagation();openQuickPlayer('${pos.key}')">⋯</button></div>${wrong?'<span class="v61-wrong-text">−'+wrong+' OVR</span>':''}${currentInjuries()[playerKey(player.name)]>0?'<span class="v6-retire" style="color:#fca5a5">✚ '+currentInjuries()[playerKey(player.name)]+' '+v6t('maç','games')+'</span>':''}${player.age>=39?'<span class="v6-retire">'+v6t('SON SEZON','FINAL YEAR')+'</span>':''}
+                            <div class="pitch-name text-[10px] sm:text-[11px] font-bold text-white truncate mt-1 leading-tight" title="${v6esc(player.name)}">${shortenName(player.name)}</div>
+                            <div class="pitch-meta text-[8px] font-bold uppercase text-slate-400">${pos.code} <button class="v6-quick" aria-label="${v6t('Oyuncu işlemleri','Player actions')}" onclick="event.stopPropagation();openQuickPlayer('${pos.key}')">⋯</button></div>
+                            <div class="pitch-status">${player.loan?'<span class="loan-marker">'+v6t('KİRALIK','LOAN')+'</span>':canRenewContract(player)?'<span class="text-amber-300 font-bold" title="'+v6t('Sözleşmesinin son yılı','Final contract year')+'">1Y</span>':''}${wrong?'<span class="v61-wrong-text" title="−'+wrong+' OVR">−'+wrong+'</span>':''}${currentInjuries()[playerKey(player.name)]>0?'<span class="v6-retire" style="color:#fca5a5" title="'+v6t('Sakatlık','Injury')+'">✚'+currentInjuries()[playerKey(player.name)]+'</span>':''}${player.age>=39?'<span class="v6-retire" title="'+v6t('SON SEZON','FINAL YEAR')+'">'+v6t('SON','END')+'</span>':''}</div>
                         </div>
                     `;
                 } else {
                     emptyCount++;
                     const selectedRing = isSelected ? 'ring-2 ring-fbYellow scale-105 border-fbYellow bg-rose-950/75' : 'border-rose-400/75 bg-black/60 hover:border-fbYellow';
                     slotEl.innerHTML = `
-                        <div onclick="selectSlot('${pos.key}')" class="w-[68px] sm:w-[82px] rounded-xl border-2 border-dashed ${selectedRing} p-1.5 text-center cursor-pointer transition-all animate-pulse">
+                        <div onclick="selectSlot('${pos.key}')" class="pitch-empty w-[68px] sm:w-[82px] rounded-xl border-2 border-dashed ${selectedRing} p-1.5 text-center cursor-pointer transition-all animate-pulse">
                             <div class="text-[10px] font-extrabold text-rose-300">${pos.code}</div>
                             <div class="text-[10px] font-bold text-white mt-0.5">BOŞ</div>
                             <div class="text-[8px] text-fbYellow font-bold mt-0.5">Yedek / Al</div>
@@ -3216,7 +3250,7 @@ const V7_NEW_CLUBS=Object.fromEntries(V7_CLUB_ARCHIVE.map(([code,club,place,colo
             }
             const livePitch = document.getElementById('pitch-container');
             const finalPitch = document.getElementById('final-pitch-view');
-            finalPitch.className = livePitch.className;
+            finalPitch.className = livePitch.className;finalPitch.dataset.pitchRows=livePitch.dataset.pitchRows;
             if(gameLanguage==='en'&&typeof document.createTreeWalker==='function'){gameLanguage='tr';localizeDOM(livePitch);gameLanguage='en';}
             finalPitch.innerHTML = livePitch.innerHTML;
             if(gameLanguage==='en'&&typeof document.createTreeWalker==='function'){localizeDOM(livePitch);localizeDOM(finalPitch);}
