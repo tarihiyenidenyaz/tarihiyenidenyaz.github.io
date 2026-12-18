@@ -4,8 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tarihi Yeniden Yaz – Tam Sürüm</title>
-<script>location.replace("./Tarihi_Yeniden_Yaz_v8_2_Tam_Surum.html" + location.search + location.hash);</script>
-<noscript><meta http-equiv="refresh" content="0; url=./Tarihi_Yeniden_Yaz_v8_2_Tam_Surum.html"></noscript>
+<style>body{margin:0;background:#0b1425;color:#fff;font:16px system-ui;display:grid;min-height:100vh;place-items:center}a{color:#ffd638}</style>
 </head>
-<body><a href="./Tarihi_Yeniden_Yaz_v8_2_Tam_Surum.html">Oyunu aç</a></body>
+<body>
+<p id="status">Oyun yükleniyor…</p>
+<script>
+(async function () {
+  const game = './Tarihi_Yeniden_Yaz_v8_2_Tam_Surum.html';
+  try {
+    const response = await fetch(game);
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    const html = await response.text();
+    document.open();
+    document.write(html);
+    document.close();
+  } catch (error) {
+    const status = document.getElementById('status');
+    if (status) { status.textContent = 'Oyun yüklenemedi. '; const link = document.createElement('a'); link.href = game; link.textContent = 'Oyunu aç'; status.appendChild(link); }
+  }
+})();
+</script>
+<noscript><a href="./Tarihi_Yeniden_Yaz_v8_2_Tam_Surum.html">Oyunu aç</a></noscript>
+</body>
 </html>
