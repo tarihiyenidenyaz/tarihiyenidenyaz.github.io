@@ -1952,8 +1952,8 @@ body[data-theme="fixed"]:has(#screen-seasons:not(.hidden)){background-image:radi
             document.getElementById('landing-club-title').textContent=v6t('KULÜP SEÇİMİ','CHOOSE YOUR CLUB');document.getElementById('landing-hint').textContent=v6t('İstediğin takımla kariyerine başla, tarihi baştan yaz.','Start your career with any club and rewrite history.');
             document.getElementById('landing-clubs').innerHTML=Object.entries(CLUBS).map(([code,c])=>'<button class="landing-club" data-team="'+code+'" aria-pressed="'+(currentClub===code)+'" onclick="selectLandingClub(\''+code+'\')"><img width="43" height="44" src="'+HOME_LOGOS[code]+'" alt=""><span>'+v6esc(c.name.toUpperCase())+'</span></button>').join('');
             document.getElementById('landing-save-title').innerHTML='<i class="fa-solid fa-folder-open"></i> '+v6t('Kayıt Dosyaları','Career Saves');
-            document.getElementById('landing-update-title').innerHTML='<i class="fa-solid fa-bullhorn"></i> '+v6t('Son Güncellemeler','Latest Updates')+' <small style="margin-left:auto;color:var(--club-accent)">v6.11</small>';
-            document.getElementById('landing-update-list').innerHTML=[v6t('Dünya scouting ağı: gerçek arşiv ve sürekli yeni oyuncu nesilleri.','Global scouting: real archive and continuous new player generations.'),v6t('Daha dengeli bonservisler, maaşlar ve sürdürülebilir kulüp ekonomisi.','Balanced fees, wages and sustainable club finances.'),v6t('Yavaş ve performansa bağlı reyting / potansiyel gelişimi.','Slower, performance-based rating and potential growth.'),v6t('Rakipler gelişir, bütçe açığı devreder; scouting odağı ve kulüp yatırımları.','Rivals improve, deficits carry forward, scouting focus and club investments.')].map(x=>'<li>'+x+'</li>').join('');
+            document.getElementById('landing-update-title').innerHTML='<i class="fa-solid fa-bullhorn"></i> '+v6t('Son Güncellemeler','Latest Updates')+' <small style="margin-left:auto;color:var(--club-accent)">v6.13</small>';
+            document.getElementById('landing-update-list').innerHTML=[v6t('100 marka adı ve 1.000 sponsorluk anlaşması; gelen transfer teklifleri korunuyor.','100 brand names and 1,000 sponsorship deals; incoming bids remain available.'),v6t('Dünya scouting ağı: gerçek arşiv ve sürekli yeni oyuncu nesilleri.','Global scouting: real archive and continuous new player generations.'),v6t('Daha dengeli bonservisler, maaşlar ve sürdürülebilir kulüp ekonomisi.','Balanced fees, wages and sustainable club finances.'),v6t('Yavaş ve performansa bağlı reyting / potansiyel gelişimi.','Slower, performance-based rating and potential growth.'),v6t('Rakipler gelişir, bütçe açığı devreder; scouting odağı ve kulüp yatırımları.','Rivals improve, deficits carry forward, scouting focus and club investments.')].map(x=>'<li>'+x+'</li>').join('');
             document.getElementById('back-landing').textContent=v6t('← Ana Sayfaya Dön','← Back to Home');document.getElementById('nav-landing').innerHTML='<i class="fa-solid fa-house"></i> <span>'+v6t('Ana Sayfa','Home')+'</span>';applyLandingTheme();
         }
         function selectLandingClub(code){if(!CLUBS[code]||state.season)return;currentClub=code;try{localStorage.setItem('tyy-home-club',code);}catch{}renderClubSwitcher();renderLanding();renderSeasonsScreen();}
@@ -3808,16 +3808,33 @@ body[data-theme="fixed"]:has(#screen-seasons:not(.hidden)){background-image:radi
             {key:'travel',group:'ambitious',sector:'Travel',tr:'Avrupa şampiyonluğu',en:'European title',advance:1,end:5,bonus:26,target:'europeTitle'},
             {key:'connect',group:'ambitious',sector:'Connect',tr:'Çifte kupa bonusu',en:'Double trophy bonus',advance:2,end:4,bonus:28,target:'double'}
         ];
-        const V67_SPONSOR_NAMES=['Asteron','Velora','Nivaro','Orvexa','Solvian','Trivento','Meridian Vale','Auralis','Novaris','Lunetra'];
-        // 10 distinct deal families × 10 pricing/brand variants = 100 fictional offers.
-        const V67_SPONSORS=V67_SPONSOR_TYPES.flatMap((t,i)=>V67_SPONSOR_NAMES.map((n,j)=>({...t,id:'s67-'+i+'-'+j,name:n+' '+t.sector,advance:t.advance+(t.group==='cash'?j%5:j%3),end:t.end+(t.group==='cash'?0:Math.floor(j/3)),bonus:t.bonus?t.bonus+j%5:0})));
+        const V67_SPONSOR_NAMES=[
+            "Asteron", "Velora", "Nivaro", "Orvexa", "Solvian", "Trivento", "Meridian Vale", "Auralis", "Novaris", "Lunetra",
+            "Anadolu Miras", "Boğaz Atlas", "Marmara Doruk", "Ege Rotası", "Kuzey Yıldızı", "Toros Vizyon", "Kızıl Ufuk", "Altın Pusula", "Lalova", "İnci Vadi",
+            "Arvenza", "Virello", "Montevira", "Celestra", "Valmere", "Ardovia", "Roventa", "Bellavon", "Marvello", "Orelian",
+            "Zentara", "Calvessa", "Ventoria", "Nordessa", "Avenlor", "Seravon", "Quintara", "Estavero", "Liorven", "Silvaris",
+            "Fjordmark", "Alpenora", "Danubera", "Baltivon", "Rhine Vale", "Iberanta", "Loire Arc", "Adriavela", "Douro Crest", "Alboren",
+            "Pera Nova", "Galata Zirve", "Akasya Park", "Sedef Kıyı", "Mavi Rota", "Gümüş Hat", "Koru Vizyon", "Zümrüt Yol", "Yelken Doruk", "Çınar Birlik",
+            "Axentra", "Veltaris", "Corevian", "Neovanta", "Teralux", "Orbitera", "Quantessa", "Synvero", "Aerovia", "Nexalor",
+            "Primavera Crest", "Monteluce", "Vallenera", "Auravento", "Soleriva", "Costa Liora", "Vento Mare", "Rivavon", "Portavela", "Maris Aurea",
+            "Westbridge Vale", "Oakmere", "Northcrest", "Clearhaven", "Ironvale", "Brightford", "Greenbarrow", "Ashenbrook", "Stoneharbor", "Silverfen",
+            "Zenmori", "Kaivora", "Harunexa", "Midoran", "Pacific Vale", "Eastora", "Sundara Crest", "Banyan Arc", "Lotus Meridian", "Saffron Gate"
+        ];
+        // 10 deal families × 100 fictional brand names = 1,000 offers; preserve the original ten pricing variants.
+        const V67_SPONSORS=V67_SPONSOR_TYPES.flatMap((t,i)=>V67_SPONSOR_NAMES.map((n,j)=>{const variant=j%10;return {...t,id:'s67-'+i+'-'+j,name:n+' '+t.sector,advance:t.advance+(t.group==='cash'?variant%5:variant%3),end:t.end+(t.group==='cash'?0:Math.floor(variant/3)),bonus:t.bonus?t.bonus+variant%5:0};}));
         function v67SponsorScale(){return (state.year<2012?.7:state.year<2024?.85:1)*Math.max(.72,Math.min(1.25,.78+expectedIncome()/100))*(1+careerPerks().sponsorPct/100)*.72;}
         function generateSponsorOffers(){
             const seen=state.career.sponsorSeen||[],scale=v67SponsorScale(),offers=[];
+            const brandIndex=id=>String(id).match(/^s67-\d+-(\d+)$/)?.[1];
+            const recentBrands=new Set(seen.slice(-18).map(brandIndex).filter(x=>x!==undefined));
+            const seenIds=new Set(seen);
             for(const group of ['cash','balanced','ambitious']){
                 let eligible=V67_SPONSORS.filter(t=>t.group===group&&(t.target!=='europeTitle'||state.euroCompetition));
-                let pool=eligible.filter(t=>!seen.includes(t.id));if(!pool.length)pool=eligible.filter(t=>!seen.slice(-12).includes(t.id));if(!pool.length)pool=eligible;
+                let pool=eligible.filter(t=>!seenIds.has(t.id)&&!recentBrands.has(brandIndex(t.id)));
+                if(!pool.length)pool=eligible.filter(t=>!recentBrands.has(brandIndex(t.id)));
+                if(!pool.length)pool=eligible;
                 const sp=pool[Math.floor(Math.random()*pool.length)],boon=group==='cash'?(state.sponsorBoon||0):0;
+                recentBrands.add(brandIndex(sp.id));
                 offers.push({...sp,revision:67,advance:money((sp.advance+boon)*scale),end:money(sp.end*scale),bonus:money(sp.bonus*scale),boon:money(boon*scale)});
             }
             state.career.sponsorSeen=[...seen,...offers.map(x=>x.id)].slice(-100);
@@ -4030,8 +4047,6 @@ body[data-theme="fixed"]:has(#screen-seasons:not(.hidden)){background-image:radi
                 return '<article class="v67-sponsor '+(gold?'v68-golden':'')+'"><div class="v68-card-badge">'+(gold?'⭐ '+v6t('ALTIN ÇOCUK','GOLDEN BOY'):returned?v6t('Kiralıktan döndü','Returned from loan'):v6t('Altyapı yeteneği','Academy prospect'))+'</div><header>'+v6esc(p.name)+'</header><div class="v67-kind">'+v6esc(tr(p.naturalCode||''))+' · '+p.age+' '+v6t('yaş','years')+'</div><dl>'+row('Reyting','Rating',p.ovr+' OVR')+row('Potansiyel','Potential',potentialText(p,p.naturalKey||'ST'))+row('Değer','Value','€'+p.value+'M')+'</dl><button onclick="promoteProspect('+i+','+returned+')">'+v6t('A takıma yükselt','Promote to squad')+'</button></article>';
             }).join('');
             const loans=state.loanOut.map(x=>'<article class="v67-sponsor"><header>'+v6esc(x.player.name)+'</header><div class="v67-kind">'+v6t('Kiralandığı kulüp','Loan club')+': '+v6esc(x.club)+'</div><div class="v67-target">'+v6t('Sezon sonu döner','Returns at season end')+'</div></article>').join('');
-            const sg=state.career.aiSignings.filter(x=>x.year===state.year);
-            const signings=grid(sg.map(x=>'<article class="v67-sponsor"><header>'+v6esc(x.name)+'</header><div class="v67-kind">'+v6esc(x.club)+'</div><dl>'+row('Reyting','Rating',x.ovr+' OVR')+row('Bonservis','Transfer fee','€'+x.amount+'M')+'</dl></article>').join(''));
 
             const winter=m?'<div class="v62-winter"><b>'+v6t('İlk yarı tamamlandı','First half completed')+'</b> · '+m.rank+'. '+v6t('sıra','place')+' · '+m.teams.find(x=>x.user).pts+' '+v6t('puan','points')+' · +€'+m.grant+'M<br>'+v6t('Sakatlar: ','Injuries: ')+(Object.entries(m.injuries).filter(([,n])=>n>0).map(([id,n])=>v6esc(m.statMap[id]?.name||id)+' ('+n+' '+v6t('maç','matches')+')').join(', ')||'—')+panel('midtable')+'<summary>'+v6t('İlk yarı puan durumu ve istatistikler','Midseason table and statistics')+'</summary>'+ranked(m.teams).map((t,i)=>'<div>'+(i+1)+'. '+v6esc(t.name)+' · '+t.pts+'</div>').join('')+'<hr>'+Object.values(m.statMap).sort((a,b)=>b.goals-a.goals).map(p=>'<div>'+v6esc(p.name)+' · '+p.apps+' M · '+p.goals+' G · '+p.assists+' A · '+formLabel(p.form||0)+'</div>').join('')+'</details></div>':'';
             const injuriesNow=Object.entries(currentInjuries()).filter(([id,n])=>n>0&&[...Object.values(state.squad),...KEYS.map(k=>reserveAt(k))].some(p=>p&&playerKey(p.name)===id));
@@ -4044,7 +4059,6 @@ body[data-theme="fixed"]:has(#screen-seasons:not(.hidden)){background-image:radi
               panel('offers')+'<summary>'+v6t('Gelen transfer teklifleri','Incoming bids')+' ('+state.seasonOffers.filter(o=>o.status==='open').length+')</summary>'+(offers||v6t('Bekleyen teklif yok.','No pending bids.'))+'</details>'+
               panel('facilities')+'<summary>'+v6t('Kulüp yatırımları','Club investments')+'</summary>'+facilitiesHtml()+'</details>'+
               panel('academy')+'<summary>'+v6t('Altyapı ve kiralık oyuncular','Academy and loans')+' ('+(state.academyPool.length+state.loanReturns.length+state.loanOut.length)+')</summary>'+(grid(prospectCards(state.academyPool,false)+prospectCards(state.loanReturns,true)+loans)||v6t('Bekleyen altyapı oyuncusu yok.','No academy prospects waiting.'))+'</details>'+
-              panel('rivals')+'<summary>'+v6t('Rakip transferleri','Rival transfers')+' ('+sg.length+')</summary>'+(signings||'—')+'</details>'+
               panel('injuries')+'<summary>'+v6t('Sakatlıklar','Injuries')+' ('+injuriesNow.length+')</summary>'+(injuredText||v6t('Sakat oyuncu yok.','No injured players.'))+'</details>';
 
         }
