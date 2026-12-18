@@ -482,6 +482,11 @@ body[data-club="VAL"]{--club-a:235 120 29;--club-b:243 241 231;--club-ink:#27170
 <style>
 .v7-kit-legend{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;font-size:11px;color:#e2e8f0;padding:6px}.v7-kit-legend span{display:flex;align-items:center;gap:5px}.v7-kit-legend i{width:12px;height:12px;border-radius:50%;border:1px solid #e2e8f0}
 #v7-final-subs{margin-top:8px;background:#142238;border:1px solid #415573;border-radius:10px;padding:10px}#v7-final-subs[hidden]{display:none}.v7-subheading{display:flex;justify-content:space-between;gap:5px;font-size:12px;color:#fff}.v7-subheading span{color:#9edcba}.v7-subcontrols{display:flex;flex-wrap:wrap;align-items:end;gap:6px;margin:8px 0}.v7-subcontrols label{flex:1;min-width:110px;font-size:11px}.v7-subcontrols select{width:100%;display:block;background:#0a1627;color:white;border:1px solid #526880;border-radius:7px;padding:7px;font-size:12px}.v7-subcontrols button{padding:8px;background:#168253;color:#fff;border-radius:7px;font-size:12px;font-weight:700}.v7-subcontrols button:disabled{opacity:.45}#v7-final-subs small{font-size:10px;color:#b7c7da}
+ 
+.v7-subgroup{font-size:12px;color:#86efac;font-weight:800;margin:12px 0 6px}
+.v7-sub-recommendations{font-size:11px;line-height:1.5;color:#b7e6cd;margin:5px 0 8px;overflow-wrap:anywhere}
+.v7-subcontrols label{min-width:0;flex:1 1 140px}.v7-subcontrols select{min-width:0;max-width:100%;min-height:40px}.v7-subcontrols button{min-height:40px}
+@media(max-width:480px){.v7-subcontrols{display:grid;grid-template-columns:minmax(0,1fr);gap:7px}.v7-subcontrols select{font-size:16px}.v7-subcontrols button{width:100%}.v66-sub{min-width:0}.v66-sub button{min-height:44px}}
 </style></head>
 <body data-club="FB" class="font-sans antialiased selection:bg-fbYellow selection:text-fbNavy">
     <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
@@ -3692,10 +3697,13 @@ const V7_NEW_CLUBS=Object.fromEntries(V7_CLUB_ARCHIVE.map(([code,club,place,colo
         function quickSubstitutesHtml(k){
             const choices=KEYS.filter(bk=>bk!=='COACH'&&reserveAt(bk)).map(bk=>{
                 const p=reserveAt(bk),penalty=rolePenalty(p,k),injury=currentInjuries()[playerKey(p.name)]||0;
-                return {bk,p,penalty,injury,ovr:effectiveOvr(p,k)};
-            }).sort((a,b)=>a.penalty-b.penalty||Number(a.injury>0)-Number(b.injury>0)||b.ovr-a.ovr);
-            return '<section class="v66-subs"><h3>'+v6t('Yedeklerle değiştir','Swap with a substitute')+' ('+choices.length+')</h3><p>'+v6t('Uygun mevkiler üstte. Seçtiğin yedek sahaya, mevcut oyuncu kulübeye geçer.','Compatible positions first. The selected substitute enters the lineup and the current player moves to the bench.')+'</p>'+
-            (choices.length?'<div class="v66-sub-list">'+choices.map(({bk,p,penalty,injury,ovr})=>`<div class="v66-sub"><span class="v66-rating ${penalty?'v66-offrole':''}">${ovr}</span><div><b>${v6esc(p.name)}</b><small>${v6esc(compatibleRoleText(p,bk))} · ${p.age} ${v6t('yaş','yrs')} · €${p.sellValue??p.value??0}M</small><small>${penalty?v6t('Mevki uyumsuzluğu','Out of position')+' −'+penalty+' OVR':v6t('Mevkiye uygun','Position fit')}${injury?' · ✚ '+injury+' '+v6t('maç sakat','matches injured'):''}</small></div><button type="button" onclick="quickSwap('${k}','${bk}')" aria-label="${v6esc(v6t('Değiştir: ','Swap: ')+p.name)}">${v6t('Değiştir','Swap')}</button></div>`).join('')+'</div>':'<p>'+v6t('Kullanılabilir yedek oyuncu yok.','No substitutes available.')+'</p>')+'</section>';
+                return {bk,p,penalty,injury,ovr:Math.round(effectiveOvr(p,k))};
+            }).sort((a,b)=>Number(a.injury>0)-Number(b.injury>0)||a.penalty-b.penalty||b.ovr-a.ovr);
+            const recommended=choices.filter(x=>!x.penalty&&!x.injury),others=choices.filter(x=>x.penalty||x.injury);
+            const cards=rows=>'<div class="v66-sub-list">'+rows.map(({bk,p,penalty,injury,ovr})=>`<div class="v66-sub"><span class="v66-rating ${penalty?'v66-offrole':''}">${ovr}</span><div><b>${v6esc(p.name)}</b><small>${v6esc(compatibleRoleText(p,bk))} · ${p.age} ${v6t('yaş','yrs')} · €${p.sellValue??p.value??0}M</small><small>${penalty?v6t('Mevki uyumsuzluğu','Out of position')+' −'+penalty+' OVR':v6t('Mevkiye uygun','Position fit')}${injury?' · ✚ '+injury+' '+v6t('maç sakat','matches injured'):''}</small></div><button type="button" onclick="quickSwap('${k}','${bk}')" aria-label="${v6esc(v6t('Değiştir: ','Swap: ')+p.name)}">${v6t('Değiştir','Swap')}</button></div>`).join('')+'</div>';
+            return '<section class="v66-subs"><h3>'+v6t('Yedeklerle değiştir','Swap with a substitute')+' ('+choices.length+')</h3><p>'+v6t('Seçtiğin yedek sahaya, mevcut oyuncu kulübeye geçer.','The selected substitute enters the lineup and the current player moves to the bench.')+'</p><h4 class="v7-subgroup">'+v6t('Önerilen yedekler','Recommended substitutes')+' ('+recommended.length+')</h4>'+
+            (recommended.length?cards(recommended):'<p>'+v6t('Bu mevkiye uygun, sakat olmayan yedek yok.','No fit, uninjured substitute for this position.')+'</p>')+
+            (others.length?'<h4 class="v7-subgroup">'+v6t('Diğer yedekler','Other substitutes')+' ('+others.length+')</h4>'+cards(others):'')+'</section>';
         }
         function quickSwap(k,bk){
             if(k==='COACH'||bk==='COACH'||!state.squad[k]||!reserveAt(bk)||state.view!=='manager')return false;
@@ -3901,27 +3909,47 @@ const V7_NEW_CLUBS=Object.fromEntries(V7_CLUB_ARCHIVE.map(([code,club,place,colo
             });
         }
         function replayBench(lineup,record){
-            const taken=new Set(lineup.map(p=>playerKey(p.name))),unavailable=new Set(record?.unavailable||[]);
-            return ownedPlayers().filter(({p})=>!taken.has(playerKey(p.name))&&!unavailable.has(playerKey(p.name))).map(({p,k},i)=>({name:p.name,ovr:p.ovr,number:i+12,slot:k,roles:playerRoles(p,k)}));
+            const taken=new Set(lineup.map(p=>playerKey(p.name))),unavailable=new Set((record?.unavailable||[]).map(playerKey)),seen=new Set();
+            return ownedPlayers().filter(({p})=>{
+                const id=playerKey(p.name);if(!id||taken.has(id)||unavailable.has(id)||seen.has(id))return false;
+                seen.add(id);return true;
+            }).map(({p,k},i)=>({name:p.name,ovr:p.ovr,number:i+12,slot:k,roles:playerRoles(p,k)}));
+        }
+        function finalSubCandidates(q,index){
+            const p=q.lineup[index];if(!p)return [];
+            const role=slotRole(p.slot,q.formation);
+            const active=new Set(q.lineup.map(x=>playerKey(x.name)));
+            return q.bench.filter(b=>!active.has(playerKey(b.name))&&(role==='GK'?b.roles.includes('GK'):!b.roles.includes('GK')))
+                .sort((a,b)=>Number(b.roles.includes(role))-Number(a.roles.includes(role))||b.ovr-a.ovr);
         }
         function renderFinalSubs(){
             const q=v6Replay,box=document.getElementById('v7-final-subs');if(!q||!box)return;
             box.hidden=!q.paused||q.finished;
             if(box.hidden)return;
             const left=q.limit-q.subs.length;
-            box.innerHTML='<div class="v7-subheading"><b>'+v6t('Oyuncu değişikliği','Substitution')+'</b><span>'+left+' / '+q.limit+' '+v6t('hak kaldı','remaining')+'</span></div><div class="v7-subcontrols"><label>'+v6t('Çıkacak oyuncu','Player out')+'<select id="v7-out" onchange="renderFinalSubBench()">'+q.lineup.map((p,i)=>'<option value="'+i+'">'+v6esc(replayPositionLabel(p.slot,q.formation))+' · '+v6esc(p.name)+'</option>').join('')+'</select></label><label>'+v6t('Girecek oyuncu','Player in')+'<select id="v7-in"></select></label><button id="v7-sub-button" onclick="makeFinalSub()">'+v6t('Değiştir','Substitute')+'</button></div><small>'+v6t('Final skoru önceden simüle edilmiştir. Değişiklik sahadaki kadroyu ve kalan maç olaylarını günceller.','Final score is already simulated. Subs update the pitch lineup and remaining events.')+'</small>';
+            const prior=document.getElementById('v7-out');
+            const index=prior?Number(prior.value):-1;
+            const outfield=q.lineup.map((p,i)=>({p,i,c:finalSubCandidates(q,i)})).filter(x=>x.p.slot!=='GK'&&x.c.length);
+            const initial=outfield.find(x=>x.c.some(b=>b.roles.includes(slotRole(x.p.slot,q.formation))))?.i??outfield[0]?.i??q.lineup.findIndex((p,i)=>finalSubCandidates(q,i).length);
+            const selected=index>=0&&index<q.lineup.length?index:Math.max(0,initial);
+            box.innerHTML='<div class="v7-subheading"><b>'+v6t('Oyuncu değişikliği','Substitution')+'</b><span>'+left+' / '+q.limit+' '+v6t('hak kaldı','remaining')+'</span></div><div class="v7-subcontrols"><label>'+v6t('Çıkacak oyuncu','Player out')+'<select id="v7-out" onchange="renderFinalSubBench()">'+q.lineup.map((p,i)=>'<option value="'+i+'"'+(i===selected?' selected':'')+'>'+v6esc(replayPositionLabel(p.slot,q.formation))+' · '+v6esc(p.name)+'</option>').join('')+'</select></label><label>'+v6t('Girecek oyuncu','Player in')+'<select id="v7-in"></select></label><button id="v7-sub-button" onclick="makeFinalSub()">'+v6t('Değiştir','Substitute')+'</button></div><div id="v7-sub-recommendations" class="v7-sub-recommendations" aria-live="polite"></div><small>'+v6t('Final skoru önceden simüle edilmiştir. Değişiklik sahadaki kadroyu ve kalan maç olaylarını günceller.','Final score is already simulated. Subs update the pitch lineup and remaining events.')+'</small>';
             renderFinalSubBench();
         }
         function renderFinalSubBench(){
-            const q=v6Replay,out=document.getElementById('v7-out'),into=document.getElementById('v7-in'),button=document.getElementById('v7-sub-button');if(!q||!out||!into)return;
-            const p=q.lineup[Number(out.value)||0],role=slotRole(p.slot,q.formation),eligible=q.bench.filter(b=>role==='GK'?b.roles.includes('GK'):!b.roles.includes('GK')).sort((a,b)=>Number(b.roles.includes(role))-Number(a.roles.includes(role))||b.ovr-a.ovr);
-            into.innerHTML=eligible.map(p=>'<option value="'+p.number+'">'+v6esc(p.name)+' · '+v6esc(p.roles.map(r=>gameLanguage==='en'?(v61PositionNamesEN[r]||r):r==='DM'?'MDO':(v61PositionNames[r]||r)).join(' / '))+(p.roles.includes(role)?' ✓':'')+'</option>').join('');
-            if(button)button.disabled=q.subs.length>=q.limit||!eligible.length;
+            const q=v6Replay,out=document.getElementById('v7-out'),into=document.getElementById('v7-in'),button=document.getElementById('v7-sub-button'),info=document.getElementById('v7-sub-recommendations');if(!q||!out||!into)return;
+            const index=Number(out.value),p=q.lineup[index];if(!p)return;
+            const role=slotRole(p.slot,q.formation),eligible=finalSubCandidates(q,index),recommended=eligible.filter(b=>b.roles.includes(role)),others=eligible.filter(b=>!b.roles.includes(role));
+            const opts=rows=>rows.map(b=>'<option value="'+b.number+'">'+v6esc(b.name)+' · '+v6esc(b.roles.map(r=>gameLanguage==='en'?(v61PositionNamesEN[r]||r):r==='DM'?'MDO':(v61PositionNames[r]||r)).join(' / '))+(b.roles.includes(role)?' ✓':'')+'</option>').join('');
+            const group=(name,rows)=>rows.length?'<optgroup label="'+v6esc(name)+'">'+opts(rows)+'</optgroup>':'';
+            into.innerHTML=eligible.length?group(v6t('Önerilen yedekler','Recommended substitutes'),recommended)+group(v6t('Diğer yedekler','Other substitutes'),others):'<option value="" disabled selected>'+v6t('Uygun yedek yok','No available substitute')+'</option>';
+            into.disabled=!eligible.length||q.subs.length>=q.limit;
+            if(button)button.disabled=into.disabled;
+            if(info)info.innerHTML=recommended.length?'<b>'+v6t('Önerilen yedekler','Recommended substitutes')+':</b> '+recommended.map(b=>v6esc(b.name)).join(', '):eligible.length?v6t('Bu mevkiye tam uyumlu yedek yok. Diğer yedekleri seçebilirsin.','No exact position match. You can select another substitute.'):role==='GK'?v6t('Yedek kaleci yok. Başka bir mevki seç.','No reserve goalkeeper. Select another position.'):v6t('Kullanılabilir saha oyuncusu yok.','No available outfield substitute.');
         }
         function makeFinalSub(){
             const q=v6Replay;if(!q||!q.paused||q.finished||q.subs.length>=q.limit)return false;
             const i=Number(document.getElementById('v7-out')?.value),num=Number(document.getElementById('v7-in')?.value),old=q.lineup[i],next=q.bench.find(p=>p.number===num);
-            if(!old||!next||((old.slot==='GK')!==next.roles.includes('GK')))return false;
+            if(!old||!next||!finalSubCandidates(q,i).some(p=>p.number===num))return false;
             q.bench=q.bench.filter(p=>p.number!==num);q.lineup[i]={...next,slot:old.slot};
             const change={minute:Math.floor(q.minute),out:old.name,in:next.name,index:i,number:next.number};q.subs.push(change);
             for(const e of q.events){if(e.side!==0)continue;
@@ -4152,7 +4180,7 @@ const V7_NEW_CLUBS=Object.fromEntries(V7_CLUB_ARCHIVE.map(([code,club,place,colo
         }
         function playerRoles(p,k){
             if(!p)return [];
-            return knownRoles(p.name,state.year)||p.roles||inferredRoles(p,k);
+            return knownRoles(p.name,state.year)||(p.roles?.length?p.roles:inferredRoles(p,k));
         }
         function rolePenalty(p,k,formation=state.season?.formation){
             if(!p||k==='COACH')return 0;
