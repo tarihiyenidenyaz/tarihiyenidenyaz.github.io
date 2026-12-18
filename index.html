@@ -3830,6 +3830,20 @@ const V7_NEW_CLUBS=Object.fromEntries(V7_CLUB_ARCHIVE.map(([code,club,place,colo
             return [{main:h[0],trim:h[1]},{main:rival,trim:a[0]===rival?a[1]:a[0]}];
         }
         function kitInk(hex){const [r,g,b]=kitRGB(hex);return r*.299+g*.587+b*.114>147?'#0b1826':'#ffffff';}
+        function replayPositionLabel(slot,formation='4-2-3-1'){
+            const role=slotRole(slot,formation);
+            if(gameLanguage==='en')return v61PositionNamesEN[role]||role;
+            return role==='DM'?'MDO':(v61PositionNames[role]||role);
+        }
+        function replayFormationBase(formation='4-2-3-1'){
+            // Stable slot order is shared by player selection, pitch and match events.
+            const coords={GK:[43,195],RB:[142,332],CB1:[132,240],CB2:[132,150],LB:[142,58],CDM1:[230,195],CDM2:[285,270],CAM:[320,195],LW:[385,80],ST:[420,195],RW:[385,310]};
+            if(formation==='4-3-3'){coords.CDM2=[290,275];coords.CAM=[290,115];}
+            else if(formation==='4-3-2-1'){coords.CDM2=[250,275];coords.CAM=[250,115];coords.LW=[350,140];coords.RW=[350,250];}
+            else if(formation==='4-4-2'){coords.CDM1=[255,145];coords.CDM2=[255,245];coords.LW=[260,65];coords.RW=[260,325];coords.CAM=[405,140];coords.ST=[405,250];}
+            else if(formation==='3-5-2'){coords.CB1=[135,270];coords.CDM1=[120,195];coords.CB2=[135,120];coords.RB=[245,340];coords.LB=[245,50];coords.RW=[280,270];coords.LW=[280,120];coords.CDM2=[245,195];coords.CAM=[405,140];coords.ST=[405,250];}
+            return V614_FINAL_SLOTS.map(slot=>coords[slot]);
+        }
         function replayLineup(record){
             const actual=record?.lineup||[];
             return V614_FINAL_SLOTS.map((key,i)=>{
@@ -3847,13 +3861,13 @@ const V7_NEW_CLUBS=Object.fromEntries(V7_CLUB_ARCHIVE.map(([code,club,place,colo
             box.hidden=!q.paused||q.finished;
             if(box.hidden)return;
             const left=q.limit-q.subs.length;
-            box.innerHTML='<div class="v7-subheading"><b>'+v6t('Oyuncu değişikliği','Substitution')+'</b><span>'+left+' / '+q.limit+' '+v6t('hak kaldı','remaining')+'</span></div><div class="v7-subcontrols"><label>'+v6t('Çıkacak oyuncu','Player out')+'<select id="v7-out" onchange="renderFinalSubBench()">'+q.lineup.map((p,i)=>'<option value="'+i+'">'+p.number+' · '+v6esc(p.name)+' ('+p.ovr+')</option>').join('')+'</select></label><label>'+v6t('Girecek oyuncu','Player in')+'<select id="v7-in"></select></label><button id="v7-sub-button" onclick="makeFinalSub()">'+v6t('Değiştir','Substitute')+'</button></div><small>'+v6t('Final skoru önceden simüle edilmiştir. Değişiklik sahadaki kadroyu ve kalan maç olaylarını günceller.','Final score is already simulated. Subs update the pitch lineup and remaining events.')+'</small>';
+            box.innerHTML='<div class="v7-subheading"><b>'+v6t('Oyuncu değişikliği','Substitution')+'</b><span>'+left+' / '+q.limit+' '+v6t('hak kaldı','remaining')+'</span></div><div class="v7-subcontrols"><label>'+v6t('Çıkacak oyuncu','Player out')+'<select id="v7-out" onchange="renderFinalSubBench()">'+q.lineup.map((p,i)=>'<option value="'+i+'">'+v6esc(replayPositionLabel(p.slot,q.formation))+' · '+v6esc(p.name)+'</option>').join('')+'</select></label><label>'+v6t('Girecek oyuncu','Player in')+'<select id="v7-in"></select></label><button id="v7-sub-button" onclick="makeFinalSub()">'+v6t('Değiştir','Substitute')+'</button></div><small>'+v6t('Final skoru önceden simüle edilmiştir. Değişiklik sahadaki kadroyu ve kalan maç olaylarını günceller.','Final score is already simulated. Subs update the pitch lineup and remaining events.')+'</small>';
             renderFinalSubBench();
         }
         function renderFinalSubBench(){
             const q=v6Replay,out=document.getElementById('v7-out'),into=document.getElementById('v7-in'),button=document.getElementById('v7-sub-button');if(!q||!out||!into)return;
-            const p=q.lineup[Number(out.value)||0],role=slotRole(p.slot,state.season.formation),eligible=q.bench.filter(b=>role==='GK'?b.roles.includes('GK'):!b.roles.includes('GK')).sort((a,b)=>Number(b.roles.includes(role))-Number(a.roles.includes(role))||b.ovr-a.ovr);
-            into.innerHTML=eligible.map(p=>'<option value="'+p.number+'">'+v6esc(p.name)+' · '+p.ovr+(p.roles.includes(role)?' ✓':'')+'</option>').join('');
+            const p=q.lineup[Number(out.value)||0],role=slotRole(p.slot,q.formation),eligible=q.bench.filter(b=>role==='GK'?b.roles.includes('GK'):!b.roles.includes('GK')).sort((a,b)=>Number(b.roles.includes(role))-Number(a.roles.includes(role))||b.ovr-a.ovr);
+            into.innerHTML=eligible.map(p=>'<option value="'+p.number+'">'+v6esc(p.name)+' · '+v6esc(p.roles.map(r=>gameLanguage==='en'?(v61PositionNamesEN[r]||r):r==='DM'?'MDO':(v61PositionNames[r]||r)).join(' / '))+(p.roles.includes(role)?' ✓':'')+'</option>').join('');
             if(button)button.disabled=q.subs.length>=q.limit||!eligible.length;
         }
         function makeFinalSub(){
@@ -3898,8 +3912,8 @@ const V7_NEW_CLUBS=Object.fromEntries(V7_CLUB_ARCHIVE.map(([code,club,place,colo
             if(!x||!el)return;clearInterval(v6FinalTimer);
             if(!Array.isArray(x.replayEvents)){x.replayEvents=buildFinalReplayEvents(r,x);saveGame();}
             const events=x.replayEvents.map(e=>({...e}));
-            const record=finalMatchRecord(r,x),lineup=replayLineup(record);
-            v6Replay={minute:0,a:0,b:0,events,played:[],goalAt:-100,speed:1,paused:false,finished:false,halfTimeShown:false,final:x,plan:buildReplayPlan(events),lineup,bench:replayBench(lineup,record),subs:[],limit:state.year>=2019?5:3,kits:finalKits(state.season.club,x.opponent)};
+            const record=finalMatchRecord(r,x),lineup=replayLineup(record),formation=record?.formation||state.season.formation;
+            v6Replay={minute:0,a:0,b:0,events,played:[],goalAt:-100,speed:1,paused:false,finished:false,halfTimeShown:false,final:x,plan:buildReplayPlan(events,formation),formation,lineup,bench:replayBench(lineup,record),subs:[],limit:state.year>=2019?5:3,kits:finalKits(state.season.club,x.opponent)};
             el.classList.add('v614-replay');
             el.innerHTML='<h2>'+v6t('AVRUPA FİNALİ · 2D','EUROPEAN FINAL · 2D')+'</h2><div class="v6-final-score"><span>'+v6esc(state.season.club)+'</span><b id="v6-score">0 – 0</b><span>'+v6esc(x.opponent)+'</span></div><div id="v6-clock" class="v6-final-clock">0′</div><div class="v614-replay-body"><div class="v614-replay-main"><canvas class="v6-pitch" id="v6-pitch" width="640" height="390"></canvas><div class="v7-kit-legend"><span><i style="background:'+v6Replay.kits[0].main+'"></i>'+v6esc(state.season.club)+'</span><span><i style="background:'+v6Replay.kits[1].main+'"></i>'+v6esc(x.opponent)+'</span></div><div id="v6-comment" class="v6-comment">'+v6t('Başlama vuruşu!','Kick-off!')+'</div><div class="v6-grid"><button id="v6-pause" onclick="toggleFinalPause()">Ⅱ '+v6t('Duraklat','Pause')+'</button><button id="v6-speed" onclick="toggleFinalSpeed()">1×</button><button id="v6-skip" onclick="finishFinalWatch()">'+v6t('Atla · Rapora git','Skip · View report')+'</button></div><div id="v7-final-subs" hidden></div></div><aside class="v614-feed" aria-label="'+v6t('Maç olayları','Match events')+'"><div class="v614-feed-head"><h3>'+v6t('MAÇ OLAYLARI','MATCH EVENTS')+'</h3><span id="v614-feed-live" class="v614-feed-live">'+v6t('CANLI','LIVE')+'</span></div><div class="v614-feed-list" id="v614-feed-list" role="log" aria-live="polite" aria-relevant="additions"><div class="v614-feed-empty">⚽<strong>'+v6t('Maç başladı','Match started')+'</strong>'+v6t('Gol ve asistler burada anlık görünecek.','Goals and assists will appear here live.')+'</div></div><div class="v614-feed-foot"><span id="v614-feed-count">0 '+v6t('gol','goals')+'</span><span>'+v6t('Gol · Asist','Goal · Assist')+'</span></div></aside></div>';
             drawFinalPitch();v6FinalTimer=setInterval(finalReplayTick,65);
@@ -3930,19 +3944,19 @@ const V7_NEW_CLUBS=Object.fromEntries(V7_CLUB_ARCHIVE.map(([code,club,place,colo
         }
         // Continuous possession plan: each pass travels from a carrier to an actual receiver,
         // dribbles follow the carrier; scheduled goals use a shot into the goal mouth.
-        function buildReplayPlan(goals){
-            const W=640,H=390,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),base=[[43,195],[142,58],[132,150],[132,240],[142,332],[255,92],[245,195],[255,298],[385,80],[420,195],[385,310]];
+        function buildReplayPlan(goals,formation='4-2-3-1'){
+            const W=640,H=390,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),bases=[replayFormationBase(formation),replayFormationBase('4-2-3-1')],baseFor=side=>bases[side].map(([x,y])=>[side?W-x:x,side?H-y:y]);
             let seed=1234567+goals.reduce((s,g)=>s+g.minute*17+g.side*67,0);
             const rnd=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
-            let players=[0,1].flatMap(side=>base.map(([x,y])=>({x:side?W-x:x,y})));
+            let players=[0,1].flatMap(side=>baseFor(side).map(([x,y])=>({x,y})));
             let time=0,side=0,carrier=9,ball={...players[9]},segments=[];
             const idx=(s,n)=>s*11+n;
             function action(end,type,receiver,poss=side,goal=false){
                 if(end<=time+.0001)return;
                 const start=players.map(p=>({...p})),from={...ball};
                 const dir=poss===0?1:-1,attack=clamp((from.x-320)*.25+dir*38,-100,100);
-                const next=[0,1].flatMap(s=>base.map(([x,y],n)=>{
-                    const bx=s?W-x:x, ownDir=s===0?1:-1;
+                const next=[0,1].flatMap(s=>baseFor(s).map(([x,y],n)=>{
+                    const bx=x, ownDir=s===0?1:-1;
                     if(n===0)return {x:bx,y:clamp(195+(from.y-195)*.12,157,233)};
                     const pressing=s===poss?attack:(from.x-320)*.27-ownDir*12;
                     return {x:clamp(bx+pressing+(rnd()-.5)*34,35,605),y:clamp(y+(from.y-195)*.18+(rnd()-.5)*34,30,360)};
@@ -3968,7 +3982,7 @@ const V7_NEW_CLUBS=Object.fromEntries(V7_CLUB_ARCHIVE.map(([code,club,place,colo
                 time=end;players=next;ball=to;
                 if(type==='shot'){side=1-poss;carrier=0;}else{side=poss;carrier=receiver;}
                 if(goal){
-                    side=1-poss;carrier=9;players=[0,1].flatMap(s=>base.map(([x,y])=>({x:s?W-x:x,y})));players[idx(side,carrier)]={x:320,y:195};ball={x:320,y:195};
+                    side=1-poss;carrier=9;players=[0,1].flatMap(s=>baseFor(s).map(([x,y])=>({x,y})));players[idx(side,carrier)]={x:320,y:195};ball={x:320,y:195};
                 }
             }
             function playUntil(end){
@@ -4012,7 +4026,7 @@ const V7_NEW_CLUBS=Object.fromEntries(V7_CLUB_ARCHIVE.map(([code,club,place,colo
             if(!frame)return;
             for(let i=0;i<frame.players.length;i++){
                 const {x,y}=frame.players[i],side=i>=11;
-                c.beginPath();c.arc(x,y,10,0,Math.PI*2);const kit=q.kits[side?1:0],fill=kit.main;c.fillStyle=fill;c.fill();c.strokeStyle=kit.trim;c.lineWidth=2.6;c.stroke();c.fillStyle=kitInk(fill);c.font='bold 9px sans-serif';c.textAlign='center';c.fillText(side?i%11+1:q.lineup[i].number,x,y+3);
+                c.beginPath();c.arc(x,y,12,0,Math.PI*2);const kit=q.kits[side?1:0],fill=kit.main;c.fillStyle=fill;c.fill();c.strokeStyle=kit.trim;c.lineWidth=2.6;c.stroke();c.fillStyle=kitInk(fill);c.font='bold 8px sans-serif';c.textAlign='center';c.fillText(replayPositionLabel(side?V614_FINAL_SLOTS[i%11]:q.lineup[i].slot,side?'4-2-3-1':q.formation),x,y+3,22);
                 if(q.minute-q.goalAt<2.8&&i===q.goalSide*11+q.goalPlayerIndex){c.beginPath();c.arc(x,y,14,0,Math.PI*2);c.strokeStyle='#ffffff';c.lineWidth=2;c.stroke();}
             }
             const goalFlash=q.minute-q.goalAt<.45;const bx=goalFlash?(q.goalSide===0?632:8):frame.ball.x,by=goalFlash?195:frame.ball.y;c.beginPath();c.arc(bx,by,5.5,0,Math.PI*2);c.fillStyle='#fff';c.fill();c.strokeStyle='#111827';c.stroke();
@@ -4455,7 +4469,7 @@ const V7_NEW_CLUBS=Object.fromEntries(V7_CLUB_ARCHIVE.map(([code,club,place,colo
             starters.forEach(([k,p])=>stat(k,p));
             benchPlayers.forEach(([k,p])=>stat(p.naturalKey||k,p));
             const roleGroup=k=>k==='GK'?'GK':['CB1','CB2','LB','RB'].includes(k)?'DEF':['CDM1','CDM2','CAM'].includes(k)?'MID':'ATT';
-            function userLineup(){
+            function userLineup(keepStartingXI=false){
                 let shift=0;const usedBench=new Set(),outIds=new Set(Object.keys(injuries).filter(id=>injuries[id]>0));for(const id of outIds)injuries[id]--;
                 const active=starters.map(([k,p])=>{
                     const candidates=benchPlayers.filter(([bk,r])=>!usedBench.has(bk)&&canPlayPosition(r,k)&&!outIds.has(playerKey(r.name))).sort((a,b)=>matchOvr(b[1],k,statMap)-matchOvr(a[1],k,statMap));
@@ -4468,7 +4482,7 @@ const V7_NEW_CLUBS=Object.fromEntries(V7_CLUB_ARCHIVE.map(([code,club,place,colo
                     }
                     const gap=reserve?matchOvr(reserve,k,statMap)-matchOvr(p,k,statMap):-100;
                     const rotateChance=gap>=4?.84:gap>=1?.65:gap>=-2?.43:gap>=-7?.22:.12;
-                    let rotate=reserve&&(out||Math.random()<rotateChance);
+                    let rotate=reserve&&(out||(!keepStartingXI&&Math.random()<rotateChance));
                     if(rotate){usedBench.add(candidate[0]);shift+=(matchOvr(reserve,k,statMap)-effectiveOvr(p,k))/11;const st=stat(k,reserve);return {...st,key:k,ovr:matchOvr(reserve,k,statMap),ref:st};}
                     if(out){const emergency=benchPlayers.filter(([bk,r])=>!usedBench.has(bk)&&!outIds.has(playerKey(r.name))&&(k==='GK'?playerRoles(r,bk).includes('GK'):!playerRoles(r,bk).includes('GK'))).sort((a,b)=>effectiveOvr(b[1],k)-effectiveOvr(a[1],k))[0];if(emergency){usedBench.add(emergency[0]);shift+=(effectiveOvr(emergency[1],k)-effectiveOvr(p,k))/11;const st=stat(k,emergency[1]);return {...st,key:k,ovr:effectiveOvr(emergency[1],k),ref:st};}const emergencyP={name:v6t('Altyapı takviyesi ','Youth cover ')+k,ovr:59,age:18,origin:'academy'};const st=stat(k,emergencyP);shift+=(59-effectiveOvr(p,k))/11;return {...st,key:k,ovr:59,ref:st};}
                     const st=stat(k,p);shift+=(matchOvr(p,k,statMap)-effectiveOvr(p,k))/11;return {...st,key:k,ovr:matchOvr(p,k,statMap),ref:st};
@@ -4480,7 +4494,7 @@ const V7_NEW_CLUBS=Object.fromEntries(V7_CLUB_ARCHIVE.map(([code,club,place,colo
             }
             function record(home,away,competition,neutral=false){
                 const hasUser=home.user||away.user;
-                const lineup=hasUser?userLineup():null;
+                const lineup=hasUser?userLineup(neutral&&competition===state.euroCompetition):null;
                 const a=home.user?{...home,power:lineup.power+(neutral?0:careerPerks().homePower)}:home;
                 const b=away.user?{...away,power:lineup.power}:away;
                 const metrics=hasUser?{}:null;const [g1,g2]=simulateFixtureMatch(a,b,neutral,metrics);
@@ -4504,7 +4518,7 @@ const V7_NEW_CLUBS=Object.fromEntries(V7_CLUB_ARCHIVE.map(([code,club,place,colo
                         if(gf>ga)derbyWins++;else if(gf<ga)derbyLosses++;
                     }
                     const us=home.user?0:1,them=1-us;
-                    matches.push({competition,home:home.name,away:away.name,g1,g2,gf,ga,goalScorers,goalDetails,tacticMetrics:{style:user.tactic,for:metrics.chances[us],against:metrics.chances[them],baseFor:metrics.baseline[us],baseAgainst:metrics.baseline[them]},...(neutral&&competition===state.euroCompetition?{lineup:active.map(p=>({slot:p.key,name:p.name,ovr:p.ovr})),unavailable:lineup.unavailable}: {})});
+                    matches.push({competition,home:home.name,away:away.name,g1,g2,gf,ga,goalScorers,goalDetails,tacticMetrics:{style:user.tactic,for:metrics.chances[us],against:metrics.chances[them],baseFor:metrics.baseline[us],baseAgainst:metrics.baseline[them]},...(neutral&&competition===state.euroCompetition?{formation:state.season.formation,lineup:active.map(p=>({slot:p.key,name:p.name,ovr:p.ovr})),unavailable:lineup.unavailable}: {})});
                 }
                 return [g1,g2];
             }
