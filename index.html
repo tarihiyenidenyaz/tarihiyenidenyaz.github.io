@@ -523,7 +523,18 @@ body[data-club="NFO"]{--club-a:216 23 47;--club-b:240 240 250;--club-ink:#101827
 @media(max-width:580px){.nt-overlay{padding:6px}.nt-dialog{padding:12px;max-height:96dvh}.nt-dialog h2{font-size:17px}.nt-top button{padding:7px;font-size:12px}.nt-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.nt-card{padding:8px!important;gap:6px;min-height:62px;font-size:12px}.nt-card .nt-logo{height:42px;width:34px}.nt-card small{font-size:10px}.nt-lineups,.nt-groups{grid-template-columns:1fr}.nt-matchup{padding:9px;gap:5px}.nt-matchup .nt-logo{width:30px;height:36px}.nt-result{font-size:12px}.nt-countbar button{padding:8px}.nt-player{gap:6px}.nt-player button{font-size:12px;padding:7px}.v91-rating-list{max-height:300px}.v91-bidmetrics b{font-size:14px}}
 </style><style>.nt92-section{font-size:1.05rem;color:#facc15;margin:1.2rem 0 .3rem}.nt92-position{font-size:.86rem;font-weight:800;color:#a9bdd4;padding:.5rem .25rem .25rem;border-bottom:1px solid #334155}.nt92-section:first-child{margin-top:.4rem}</style><style>
 .v10-buttons{display:flex;flex-wrap:wrap;gap:8px;padding:8px 0 12px}.v10-buttons button{background:#172b41;border:1px solid #435870;border-radius:9px;padding:10px 14px;font-size:13px;font-weight:800;min-height:44px;color:#e7f0fa}.v10-buttons button:hover{border-color:#facc15}.v10-scroll{overflow:auto;margin:8px 0 16px}.v10-table{width:100%;border-collapse:collapse;font-size:13px;min-width:410px}.v10-table th,.v10-table td{padding:8px 5px;border-bottom:1px solid #2e4259;text-align:right}.v10-table th:nth-child(2),.v10-table td:nth-child(2){text-align:left}.v10-rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:9px 0 18px}.v10-rows>div{display:flex;justify-content:space-between;gap:6px;background:#15273c;border:1px solid #2b4058;border-radius:8px;padding:8px}.v10-rows>div span:first-child{overflow-wrap:anywhere}.v10-news{background:#14243a;padding:12px;border:1px solid #354a62;border-radius:10px;margin:8px 0}.v10-news h3{font-size:16px}.v10-news small{color:#9fb9ce}.v10-stat{color:#83eed1;font-weight:800}.v10-form{display:grid;gap:12px;max-width:460px;margin:auto}.v10-form label{display:grid;gap:5px;font-weight:bold}.v10-colors{display:grid;grid-template-columns:1fr 1fr;gap:12px}.v10-colors input{height:48px;width:100%;padding:4px}.v10-kit{width:112px;height:120px;clip-path:polygon(19% 0,36% 0,40% 10%,60% 10%,64% 0,81% 0,100% 22%,82% 42%,75% 32%,75% 100%,25% 100%,25% 32%,18% 42%,0 22%);display:grid;place-items:center;border:5px solid;color:#fff;text-shadow:0 1px 4px #000;font-size:22px;font-weight:900;margin:auto}.nt-entry button{flex:1;min-width:125px}.nt-dialog .v10-form input,.nt-dialog .v10-form select{width:100%}@media(max-width:540px){.v10-rows{grid-template-columns:1fr}.v10-buttons{display:grid;grid-template-columns:1fr 1fr}.v10-buttons button:last-child{grid-column:1/-1}.nt-entry{gap:6px}.nt-entry button{padding:10px 6px;font-size:13px}.v10-table{min-width:0;width:100%;font-size:12px}.v10-table th:nth-child(4),.v10-table td:nth-child(4),.v10-table th:nth-child(5),.v10-table td:nth-child(5),.v10-table th:nth-child(6),.v10-table td:nth-child(6){display:none}}
-</style></head>
+</style><style id="v116-pitch-controls">
+.v116-pitch-shell{border:2px solid #659981;border-radius:14px;overflow:hidden;background:#19583b;min-width:0}
+.v116-pitch-tools{display:flex;align-items:flex-end;justify-content:flex-start;gap:12px;padding:9px 12px 10px;background:linear-gradient(125deg,#246a4c,#19583b);border-bottom:1px solid #79ab8c}
+.v116-tactic-field{display:flex;flex-direction:column;gap:4px;min-width:0;flex:0 1 160px}
+.v116-tactic-field label{color:#d9f4e3;font-weight:750;font-size:11px;line-height:1.15}
+.v116-tactic-select{display:block;width:100%;min-width:0;min-height:36px;background:#d9ead9;color:#103e2b;font-weight:750;font-size:13px;border:1px solid #b2d1b8;border-radius:8px;padding:6px 8px;color-scheme:light;outline-offset:2px;cursor:pointer}
+.v116-tactic-select:focus-visible{outline:2px solid #ffde77}
+.v116-tactic-select option{background:#e8f3e8;color:#143b28}
+.v116-pitch-shell #pitch-container{border:0!important;border-radius:0!important;box-sizing:border-box}
+@media(max-width:640px){.v116-pitch-tools{padding:8px;gap:8px}.v116-tactic-field{flex:0 1 145px}.v116-tactic-field label{font-size:10px}.v116-tactic-select{font-size:12px;min-height:35px;padding:5px 6px}}
+</style>
+</head>
 <body data-club="FB" class="font-sans antialiased selection:bg-fbYellow selection:text-fbNavy">
     <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
@@ -702,11 +713,6 @@ body[data-club="NFO"]{--club-a:216 23 47;--club-b:240 240 250;--club-ink:#101827
                             </div>
                         </div>
 
-                        <div class="flex flex-wrap items-center gap-2 mb-3 text-xs">
-                            <label for="formation-choice">Diziliş</label><select id="formation-choice" onchange="changeFormation(this.value)" class="bg-fbNavy rounded-lg border border-white/20 px-2 py-1.5"><option>4-2-3-1</option><option>4-3-3</option><option>4-3-2-1</option><option>4-4-2</option><option>3-5-2</option></select>
-                            <label for="tactic-choice">Oyun Stili</label><select id="tactic-choice" onchange="changeTactic(this.value)" class="bg-fbNavy rounded-lg border border-white/20 px-2 py-1.5"><option value="balanced">Dengeli</option><option value="attack">Hücum</option><option value="defense">Savunma</option><option value="press">Yüksek pres</option><option value="counter">Kontra atak</option></select>
-                            <button onclick="undoMove()" class="rounded-lg border border-white/20 px-2 py-1.5">Son hamleyi geri al</button>
-                        </div>
                         <div id="tactic-effect" class="text-[11px] text-slate-300 mb-2" aria-live="polite">Dengeli: Hücum ve savunma normal maç düzeninde.</div>
                         <div id="finance-strip" class="text-[11px] text-slate-300 mb-2"></div><div class="flex justify-end mb-2"><button id="v104-tools-link" onclick="document.getElementById('v104-career-tools').scrollIntoView({behavior:'smooth',block:'start'})">Kulüp yönetimi</button></div>
                         <div class="flex flex-wrap items-center gap-3 text-[10px] text-slate-400 px-1 mb-2.5">
@@ -718,6 +724,11 @@ body[data-club="NFO"]{--club-a:216 23 47;--club-b:240 240 250;--club-ink:#101827
                         </div>
 
                         <div id="loan-roster-notice" class="loan-roster-notice hidden px-3 py-2 mb-2.5 text-[11px] font-semibold" role="status"></div>
+                        <div class="v116-pitch-shell">
+                            <div class="v116-pitch-tools">
+                                <div class="v116-tactic-field"><label for="formation-choice">Diziliş</label><select id="formation-choice" onchange="changeFormation(this.value)" class="v116-tactic-select"><option>4-2-3-1</option><option>4-3-3</option><option>4-3-2-1</option><option>4-4-2</option><option>3-5-2</option></select></div>
+                                <div class="v116-tactic-field"><label for="tactic-choice">Oyun Stili</label><select id="tactic-choice" onchange="changeTactic(this.value)" class="v116-tactic-select"><option value="balanced">Dengeli</option><option value="attack">Hücum</option><option value="defense">Savunma</option><option value="press">Yüksek pres</option><option value="counter">Kontra atak</option></select></div>
+                            </div>
                         <div id="pitch-container" class="football-pitch rounded-xl border-2 border-white/30 aspect-[4/4.65] w-full relative overflow-hidden select-none p-2 sm:p-3 flex flex-col justify-between">
                             <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-35" viewBox="0 0 400 465" preserveAspectRatio="none">
                                 <line x1="0" y1="232" x2="400" y2="232" stroke="white" stroke-width="2"/>
@@ -754,6 +765,7 @@ body[data-club="NFO"]{--club-a:216 23 47;--club-b:240 240 250;--club-ink:#101827
                             <div id="row-gk" class="relative z-10 flex justify-center pb-1">
                                 <div id="slot-GK" class="flex justify-center"></div>
                             </div>
+                        </div>
                         </div>
 
                         <div class="mt-3 grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-stretch">
@@ -2390,7 +2402,7 @@ const V7_NEW_CLUBS=Object.fromEntries(V7_CLUB_ARCHIVE.map(([code,club,place,colo
                                     <div class="w-8 h-8 rounded-lg bg-fbYellow text-fbNavy flex items-center justify-center font-display font-bold text-sm shrink-0">${player.ovr}</div>
                                     <div class="min-w-0">
                                         <div class="text-[9px] uppercase tracking-wider text-slate-400 font-bold">Teknik Direktör</div>
-                                        <div class="text-xs font-bold text-white truncate">${player.name}${canRenewContract(player)?' <span class="text-amber-300">• 1Y</span>':''}</div>
+                                        <div class="text-xs font-bold text-white truncate">${v6esc(displayPlayerName(player.name))}${canRenewContract(player)?' <span class="text-amber-300">• 1Y</span>':''}</div>
                                     </div>
                                 </div>
                                 <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 text-[11px] font-bold shrink-0">€${player.value}M</span>
@@ -2434,7 +2446,7 @@ const V7_NEW_CLUBS=Object.fromEntries(V7_CLUB_ARCHIVE.map(([code,club,place,colo
                                 <span class="text-[10px] font-extrabold px-1 rounded ${ovrBadge}">${effectiveOvr(player,pos.key)}</span>
                                 <span class="text-[9px] font-bold text-emerald-300">€${player.value}M</span>
                             </div>
-                            <div class="pitch-name text-[10px] sm:text-[11px] font-bold text-white truncate mt-1 leading-tight" title="${v6esc(player.name)}">${shortenName(player.name)}</div>
+                            <div class="pitch-name text-[10px] sm:text-[11px] font-bold text-white truncate mt-1 leading-tight" title="${v6esc(displayPlayerName(player.name))}">${v6esc(shortenName(player.name))}</div>
                             <div class="pitch-meta text-[8px] font-bold uppercase text-slate-400">${pos.code} <button class="v6-quick" aria-label="${v6t('Oyuncu işlemleri','Player actions')}" onclick="event.stopPropagation();openQuickPlayer('${pos.key}')">⋯</button></div>
                             <div class="pitch-status">${player.loan?'<span class="loan-marker">'+v6t('KİRALIK','LOAN')+'</span>':canRenewContract(player)?'<span class="text-amber-300 font-bold" title="'+v6t('Sözleşmesinin son yılı','Final contract year')+'">1Y</span>':''}${wrong?'<span class="v61-wrong-text" title="−'+wrong+' OVR">−'+wrong+'</span>':''}${currentInjuries()[playerKey(player.name)]>0?'<span class="v6-retire" style="color:#fca5a5" title="'+v6t('Sakatlık','Injury')+'">✚'+currentInjuries()[playerKey(player.name)]+'</span>':''}${player.age>=39?'<span class="v6-retire" title="'+v6t('SON SEZON','FINAL YEAR')+'">'+v6t('SON','END')+'</span>':''}</div>
                         </div>
@@ -2503,7 +2515,7 @@ const V7_NEW_CLUBS=Object.fromEntries(V7_CLUB_ARCHIVE.map(([code,club,place,colo
                         <div class="w-9 h-9 rounded-lg bg-emerald-400 text-fbNavy flex items-center justify-center font-display font-bold text-base shrink-0">${reserve.ovr}</div>
                         <div class="min-w-0">
                             <div class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-300">${reserve.loan?'<span class="loan-marker loan-marker-wide">KİRALIK YEDEK · '+(reserve.contract??1)+' YIL</span>':'Kulüp Yedeği Hazır (€0 Alım / €'+reserve.sellValue+'M Değer)'}</div>
-                            <div class="text-xs sm:text-sm font-bold text-white truncate">${reserve.name} (${reserve.age} Yaş)</div>
+                            <div class="text-xs sm:text-sm font-bold text-white truncate">${v6esc(displayPlayerName(reserve.name))} (${reserve.age} Yaş)</div>
                         </div>
                     </div>
                     <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-[11px] font-bold shrink-0">Satınca Açılır</span>
@@ -2552,7 +2564,7 @@ const V7_NEW_CLUBS=Object.fromEntries(V7_CLUB_ARCHIVE.map(([code,club,place,colo
                                 <span class="text-[9px] font-extrabold uppercase mt-0.5">OVR</span>
                             </div>
                             <div class="space-y-1">
-                                <h4 class="font-display text-2xl font-bold text-white">${player.name}</h4>
+                                <h4 class="font-display text-2xl font-bold text-white">${v6esc(displayPlayerName(player.name))}</h4>
                                 <p class="text-xs text-slate-400">${player.club} • ${player.age} Yaş</p>${posKey!=='COACH'?'<p class="text-xs text-emerald-300">Oyun içi kişilik: '+v7Personality(player).label+' · '+v7Personality(player).desc+'</p>':''}
                                 <p class="text-xs text-slate-300 pt-1">${player.note}</p>${posKey!=='COACH'?'<p class="text-xs text-slate-300">'+v6t('Uyumlu mevkiler: ','Compatible positions: ')+compatibleRoleText(player,posKey)+(rolePenalty(player,posKey)?' <span class="v61-wrong-text">−'+rolePenalty(player,posKey)+' OVR</span>':'')+'</p>':''}<p class="text-xs text-sky-200">${posKey==='COACH'?'':('Potansiyel '+potentialText(player,posKey,player.origin==='wonderkid')+' • ')}${player.loan?'Kiralık · '+(player.contract??1)+' yıl sözleşme':'Sözleşme '+(player.contract??3)+' yıl'}</p>
                             </div>
@@ -2820,7 +2832,7 @@ const V7_NEW_CLUBS=Object.fromEntries(V7_CLUB_ARCHIVE.map(([code,club,place,colo
                         </div>
                         <div class="min-w-0">
                             <span class="${reserve.loan?'loan-marker loan-marker-wide':'px-2 py-0.5 rounded bg-emerald-400 text-fbNavy text-[10px] font-extrabold uppercase'}">${reserve.loan?'KİRALIK YEDEK · '+(reserve.contract??1)+' YIL':'Kulüp Yedeği (€0 Alım • €'+reserve.sellValue+'M Değer)'}</span>
-                            <h4 class="font-display text-base sm:text-lg font-bold text-white truncate mt-0.5">${reserve.name} <span class="text-xs font-normal text-emerald-200">(${reserve.age} Yaş)</span></h4>
+                            <h4 class="font-display text-base sm:text-lg font-bold text-white truncate mt-0.5">${v6esc(displayPlayerName(reserve.name))} <span class="text-xs font-normal text-emerald-200">(${reserve.age} Yaş)</span></h4>
                             <p class="text-[11px] text-emerald-100/80 line-clamp-1">${reserve.note}</p>
                         </div>
                     </div>
@@ -2870,7 +2882,7 @@ const V7_NEW_CLUBS=Object.fromEntries(V7_CLUB_ARCHIVE.map(([code,club,place,colo
                                     ${tagHtml}
                                     <span class="text-[11px] text-slate-300">• ${offer.fictional?v6t(offer.nation+' · Kurgusal',offer.nation+' · Fictional'):offer.club} (${offer.age})</span>
                                 </div>
-                                <h4 class="font-display text-base sm:text-lg font-bold text-white truncate mt-0.5">${offer.name}</h4>
+                                <h4 class="font-display text-base sm:text-lg font-bold text-white truncate mt-0.5">${v6esc(displayPlayerName(offer.name))}</h4>
                                 <p class="text-[11px] text-slate-300/90">${offer.note}</p><p class="text-[10px] text-sky-200">${posKey==='COACH'?'':('Pot. '+potentialText(offer,posKey,offer.isWonderkid)+' • Maaş ≈ €'+money(wageOf({...offer,value:rosterValue(offer,posKey,state.year),wage:undefined})*(offer.ovr>=88?1.14:1))+'M/yıl')}</p>
                             </div>
                         </div>
@@ -3759,7 +3771,7 @@ const V7_NEW_CLUBS=Object.fromEntries(V7_CLUB_ARCHIVE.map(([code,club,place,colo
                 return {bk,p,penalty,injury,ovr:Math.round(effectiveOvr(p,k))};
             }).sort((a,b)=>Number(a.injury>0)-Number(b.injury>0)||a.penalty-b.penalty||b.ovr-a.ovr);
             const recommended=choices.filter(x=>!x.penalty&&!x.injury),others=choices.filter(x=>x.penalty||x.injury);
-            const cards=rows=>'<div class="v66-sub-list">'+rows.map(({bk,p,penalty,injury,ovr})=>`<div class="v66-sub"><span class="v66-rating ${penalty?'v66-offrole':''}">${ovr}</span><div><b>${v6esc(p.name)}</b><small>${v6esc(compatibleRoleText(p,bk))} · ${p.age} ${v6t('yaş','yrs')} · €${p.sellValue??p.value??0}M</small><small>${penalty?v6t('Mevki uyumsuzluğu','Out of position')+' −'+penalty+' OVR':v6t('Mevkiye uygun','Position fit')}${injury?' · ✚ '+injury+' '+v6t('maç sakat','matches injured'):''}</small></div><button type="button" onclick="quickSwap('${k}','${bk}')" aria-label="${v6esc(v6t('Değiştir: ','Swap: ')+p.name)}">${v6t('Değiştir','Swap')}</button></div>`).join('')+'</div>';
+            const cards=rows=>'<div class="v66-sub-list">'+rows.map(({bk,p,penalty,injury,ovr})=>`<div class="v66-sub"><span class="v66-rating ${penalty?'v66-offrole':''}">${ovr}</span><div><b>${v6esc(displayPlayerName(p.name))}</b><small>${v6esc(compatibleRoleText(p,bk))} · ${p.age} ${v6t('yaş','yrs')} · €${p.sellValue??p.value??0}M</small><small>${penalty?v6t('Mevki uyumsuzluğu','Out of position')+' −'+penalty+' OVR':v6t('Mevkiye uygun','Position fit')}${injury?' · ✚ '+injury+' '+v6t('maç sakat','matches injured'):''}</small></div><button type="button" onclick="quickSwap('${k}','${bk}')" aria-label="${v6esc(v6t('Değiştir: ','Swap: ')+p.name)}">${v6t('Değiştir','Swap')}</button></div>`).join('')+'</div>';
             return '<section class="v66-subs"><h3>'+v6t('Yedeklerle değiştir','Swap with a substitute')+' ('+choices.length+')</h3><p>'+v6t('Seçtiğin yedek sahaya, mevcut oyuncu kulübeye geçer.','The selected substitute enters the lineup and the current player moves to the bench.')+'</p><h4 class="v7-subgroup">'+v6t('Önerilen yedekler','Recommended substitutes')+' ('+recommended.length+')</h4>'+
             (recommended.length?cards(recommended):'<p>'+v6t('Bu mevkiye uygun, sakat olmayan yedek yok.','No fit, uninjured substitute for this position.')+'</p>')+
             (others.length?'<h4 class="v7-subgroup">'+v6t('Diğer yedekler','Other substitutes')+' ('+others.length+')</h4>'+cards(others):'')+'</section>';
@@ -3776,7 +3788,7 @@ const V7_NEW_CLUBS=Object.fromEntries(V7_CLUB_ARCHIVE.map(([code,club,place,colo
             const pos=compatibleRoleText(p,k);const penalty=rolePenalty(p,k);
             const sale=saleAllowed(p),renew=canRenewContract(p);
             const button=(label,action,cls='',disabled=false)=>'<button class="'+cls+'" '+(disabled?'disabled':'')+' onclick="'+action+'">'+label+'</button>';
-            el.innerHTML='<h2>'+v6esc(p.name)+'</h2><div class="v6-quick-details">'+v6t('Yaş','Age')+' '+p.age+' · OVR '+(penalty?effectiveOvr(p,k)+' / '+p.ovr+' (−'+penalty+')':p.ovr)+' · '+v6t('Potansiyel','Potential')+' '+potentialOf(p,k,p.origin==='wonderkid')+'<br>'+v6t('Değer','Value')+' €'+p.value+'M · '+v6t('Sözleşme','Contract')+' '+p.contract+' '+v6t('yıl','years')+'<br>'+v6t('Uyumlu mevkiler','Compatible positions')+': '+v6esc(pos)+'<br>'+v6t('Form','Form')+': '+formLabel(state.midseason?.statMap?.[playerKey(p.name)]?.form??p.form??0)+' · '+v6t('Maaş','Wage')+' €'+wageOf(p)+'M<br>'+v6t('Moral','Morale')+': '+(p.morale==='unhappy'?v6t('Mutsuz','Unhappy'):p.morale==='happy'?v6t('Mutlu','Happy'):v6t('Normal','Normal'))+(currentInjuries()[playerKey(p.name)]>0?'<br><strong style="color:#fca5a5">✚ '+v6t('Sakatlık: ','Injury: ')+currentInjuries()[playerKey(p.name)]+' '+v6t('maç kaldı','matches remaining')+'</strong>':'')+(p.age>=39?'<br><strong style="color:#fdba74">'+v6t('Son sezon — 40 yaşında emekli.','Final season — retires at 40.')+'</strong>':'')+'</div><div class="v6-grid">'+(renew?[2,3].map(y=>button(v6t('Uzat','Renew')+' +'+y+' '+v6t('yıl','years')+' (€'+contractRenewalFee(p,y)+'M)',"renewContract('"+k+"',false,"+y+");openQuickPlayer('"+k+"')",'v6-primary',state.budget<contractRenewalFee(p,y))).join(''):'')+(p.loan?button(v6t('Bonservisi al','Buy permanently')+' (€'+loanPurchasePrice(p)+'M)',"purchaseLoan('"+k+"',false);openQuickPlayer('"+k+"')",'v6-primary',state.budget<loanPurchasePrice(p)):'')+button(v6t('Sat','Sell')+' +€'+p.value+'M',"quickSell('"+k+"')",'v6-danger',!sale)+button(v6t('Kapat','Close'),'closeQuickPlayer()')+'</div>'+(!sale?'<div class="v6-comment">'+v6t('Kiralık veya yeni transfer bu sezon satılamaz.','Loaned or newly signed players cannot be sold this season.')+'</div>':'');
+            el.innerHTML='<h2>'+v6esc(displayPlayerName(p.name))+'</h2><div class="v6-quick-details">'+v6t('Yaş','Age')+' '+p.age+' · OVR '+(penalty?effectiveOvr(p,k)+' / '+p.ovr+' (−'+penalty+')':p.ovr)+' · '+v6t('Potansiyel','Potential')+' '+potentialOf(p,k,p.origin==='wonderkid')+'<br>'+v6t('Değer','Value')+' €'+p.value+'M · '+v6t('Sözleşme','Contract')+' '+p.contract+' '+v6t('yıl','years')+'<br>'+v6t('Uyumlu mevkiler','Compatible positions')+': '+v6esc(pos)+'<br>'+v6t('Form','Form')+': '+formLabel(state.midseason?.statMap?.[playerKey(p.name)]?.form??p.form??0)+' · '+v6t('Maaş','Wage')+' €'+wageOf(p)+'M<br>'+v6t('Moral','Morale')+': '+(p.morale==='unhappy'?v6t('Mutsuz','Unhappy'):p.morale==='happy'?v6t('Mutlu','Happy'):v6t('Normal','Normal'))+(currentInjuries()[playerKey(p.name)]>0?'<br><strong style="color:#fca5a5">✚ '+v6t('Sakatlık: ','Injury: ')+currentInjuries()[playerKey(p.name)]+' '+v6t('maç kaldı','matches remaining')+'</strong>':'')+(p.age>=39?'<br><strong style="color:#fdba74">'+v6t('Son sezon — 40 yaşında emekli.','Final season — retires at 40.')+'</strong>':'')+'</div><div class="v6-grid">'+(renew?[2,3].map(y=>button(v6t('Uzat','Renew')+' +'+y+' '+v6t('yıl','years')+' (€'+contractRenewalFee(p,y)+'M)',"renewContract('"+k+"',false,"+y+");openQuickPlayer('"+k+"')",'v6-primary',state.budget<contractRenewalFee(p,y))).join(''):'')+(p.loan?button(v6t('Bonservisi al','Buy permanently')+' (€'+loanPurchasePrice(p)+'M)',"purchaseLoan('"+k+"',false);openQuickPlayer('"+k+"')",'v6-primary',state.budget<loanPurchasePrice(p)):'')+button(v6t('Sat','Sell')+' +€'+p.value+'M',"quickSell('"+k+"')",'v6-danger',!sale)+button(v6t('Kapat','Close'),'closeQuickPlayer()')+'</div>'+(!sale?'<div class="v6-comment">'+v6t('Kiralık veya yeni transfer bu sezon satılamaz.','Loaned or newly signed players cannot be sold this season.')+'</div>':'');
             el.innerHTML+=quickSubstitutesHtml(k);
             modal.classList.remove('hidden');
             if('scrollTop' in el)el.scrollTop=0;
@@ -4961,12 +4973,19 @@ const V7_NEW_CLUBS=Object.fromEntries(V7_CLUB_ARCHIVE.map(([code,club,place,colo
             }else localizedPrompt('Kadronu buradan kopyala:',text);
         }
 
+        function displayPlayerName(name) {
+            const raw=String(name??'').trim();
+            // Generated players use a numeric suffix internally to distinguish identical names.
+            // Preserve that suffix in saves, playerKey(), marketName() and all lookups.
+            const plain=raw.replace(/(?:\s+\d+)+$/u,'').trim();
+            return /\p{L}/u.test(plain)?plain:raw;
+        }
         function shortenName(name) {
-            const cleaned = name.replace(' (Chelsea)', '').trim();
+            const cleaned = displayPlayerName(name).replace(' (Chelsea)', '').trim();
             if (cleaned.includes('Alex de Souza')) return 'Alex';
             if (cleaned.includes('Roberto Carlos')) return 'R. Carlos';
             if (cleaned.includes('Kim Min-Jae')) return 'Kim Min-Jae';
-            const parts = cleaned.split(' ');
+            const parts = cleaned.split(/\s+/);
             return parts.length === 1 ? parts[0] : parts[parts.length - 1];
         }
 
@@ -5335,7 +5354,7 @@ const V7_NEW_CLUBS=Object.fromEntries(V7_CLUB_ARCHIVE.map(([code,club,place,colo
             const discount=dealPrice(offer.price,.94),loan=dealPrice(offer.price,.33),slot=emptyBenchSlot(k);
             const reserve=reserveAt(k),tradeEligible=!benchMode&&reserve&&!reserve.loan&&saleAllowed(reserve);
             const tradePrice=tradeEligible?Math.max(0,Math.round(offer.price-reserve.sellValue*.75)):null;
-            modal.innerHTML=`<div class="bg-fbNavyLight border border-white/20 rounded-2xl max-w-sm w-full max-h-[90vh] overflow-y-auto p-5 space-y-3"><h3 class="font-display text-xl font-bold">${offer.name}</h3><p class="text-sm text-slate-300">Bonservis €${offer.price}M · Kasa €${state.budget}M</p><div class="text-xs text-slate-400">${benchMode?'Hedef: Yedek kulübesi. ':''}Pazarlık tek deneme. Kiralık oyuncunun bonservisini sözleşmesi bitene kadar satın alabilirsin. Opsiyonlu kiralık 2 sezon kalır.</div>
+            modal.innerHTML=`<div class="bg-fbNavyLight border border-white/20 rounded-2xl max-w-sm w-full max-h-[90vh] overflow-y-auto p-5 space-y-3"><h3 class="font-display text-xl font-bold">${v6esc(displayPlayerName(offer.name))}</h3><p class="text-sm text-slate-300">Bonservis €${offer.price}M · Kasa €${state.budget}M</p><div class="text-xs text-slate-400">${benchMode?'Hedef: Yedek kulübesi. ':''}Pazarlık tek deneme. Kiralık oyuncunun bonservisini sözleşmesi bitene kadar satın alabilirsin. Opsiyonlu kiralık 2 sezon kalır.</div>
             <label class="v103-field">Sözleşme süresi <select id="deal-years">${[1,2,3,4,5].map(n=>'<option value="'+n+'" '+(n===3?'selected':'')+'>'+n+' yıl</option>').join('')}</select></label><label class="text-xs text-slate-300">Yıllık maaş teklifi <select id="deal-wage" class="bg-fbNavy p-1 rounded"><option value="standard">Standart €${money(wageOf(offer)*(offer.ovr>=88?1.18:1))}M</option>${offer.ovr<88?'<option value="low">Düşük maaş (-%10)</option>':''}<option value="high">Yüksek maaş (+%10)</option></select></label><button id="deal-buy" ${state.budget<offer.price?'disabled':''} class="w-full bg-fbYellow disabled:opacity-40 text-fbNavy rounded-xl p-3 font-bold">${benchMode?'Yedek olarak al':'Transferi tamamla'} (€${offer.price}M)</button><button id="deal-bench" ${!slot||state.budget<offer.price?'disabled':''} class="w-full bg-fbYellow disabled:opacity-40 text-fbNavy rounded-xl p-3 font-bold text-sm">Oyuncuyu Yedek Olarak Al (€${offer.price}M)${!slot?' · Kulübe dolu':state.budget<offer.price?' · Bütçe yetersiz':''}</button>
             <button id="deal-discount" class="w-full bg-sky-400 text-fbNavy rounded-xl p-3 font-bold text-sm">€${discount}M teklif et</button><button id="deal-loan" class="w-full bg-emerald-400 text-fbNavy rounded-xl p-3 font-bold text-sm">1 yıllığına kirala (€${loan}M)</button><button id="deal-option" class="w-full bg-white/10 border border-white/20 rounded-xl p-2 text-xs">2 yıllık kiralık + satın alma opsiyonu (€${loan}M şimdi / €${dealPrice(offer.price,.82)}M sonra)</button>
             ${v114TradeCandidate(offer)?`<button id="deal-trade" class="w-full bg-white/10 border border-white/20 rounded-xl p-3 text-sm font-bold">Oyuncu + para teklifi</button>`:''}<button id="deal-close" class="w-full border border-white/20 rounded-xl p-2 text-xs">Vazgeç</button></div>`;
@@ -6626,7 +6645,7 @@ function v104PickSeason(index){
  const year=Number(s.title.slice(0,4)),p=s.squad||{},vals=Object.entries(p).filter(([k,x])=>k!=='COACH'&&x),avg=vals.length?Math.round(vals.reduce((n,[k,x])=>n+x.ovr,0)/vals.length):0,total=Object.entries(p).reduce((n,[k,x])=>n+rosterValue(x,k,year),0);
  const headline=s.story?.intro||s.description||'',goals=s.story?.goals||[];
  const rows={'4-2-3-1':[['ST'],['LW','CAM','RW'],['CDM1','CDM2'],['LB','CB1','CB2','RB'],['GK']],'4-3-3':[['LW','ST','RW'],['CAM','CDM1','CDM2'],['LB','CB1','CB2','RB'],['GK']],'4-3-2-1':[['ST'],['LW','RW'],['CAM','CDM1','CDM2'],['LB','CB1','CB2','RB'],['GK']],'4-4-2':[['CAM','ST'],['LW','CDM1','CDM2','RW'],['LB','CB1','CB2','RB'],['GK']],'3-5-2':[['CAM','ST'],['LB','LW','CDM2','RW','RB'],['CB1','CDM1','CB2'],['GK']]}[s.formation]||[['ST'],['LW','CAM','RW'],['CDM1','CDM2'],['LB','CB1','CB2','RB'],['GK']];
- const pitch=rows.map(row=>'<div class="v104-preview-row">'+row.map(k=>{const x=p[k];if(!x)return '';const name=x.name||'',short=name.split(' ').at(-1);return '<div class="v104-preview-player" title="'+v6esc(name+' · '+x.ovr)+'"><b>'+x.ovr+'</b><span>'+v6esc(short)+'</span><small>'+v6esc(replayPositionLabel(k,s.formation))+'</small></div>';}).join('')+'</div>').join('');
+ const pitch=rows.map(row=>'<div class="v104-preview-row">'+row.map(k=>{const x=p[k];if(!x)return '';const name=x.name||'',short=shortenName(name);return '<div class="v104-preview-player" title="'+v6esc(name+' · '+x.ovr)+'"><b>'+x.ovr+'</b><span>'+v6esc(short)+'</span><small>'+v6esc(replayPositionLabel(k,s.formation))+'</small></div>';}).join('')+'</div>').join('');
  const panel=document.getElementById('v104-season-focus');if(!panel)return;
  panel.innerHTML='<div class="v104-focus-top"><div><p>'+v6esc(s.leagueName||'Süper Lig')+' · '+v6esc(s.formation)+'</p><h3>'+year+'<span>/'+String(year+1).slice(-2)+'</span></h3><h4>'+v6esc(s.badge||s.title)+'</h4></div><span class="v104-mode">'+v6t(s.story?'Hikâyeli kariyer':'Klasik kariyer',s.story?'Story career':'Classic career')+'</span></div><div class="v104-focus-body"><div class="v104-season-story"><p>'+v6esc(headline)+'</p>'+(goals.length?'<div class="v104-objective"><b>'+v6t('Yönetim hedefleri','Board objectives')+'</b><ul>'+goals.map(g=>'<li>'+v6esc(g.label)+'</li>').join('')+'</ul></div>':'')+'<div class="v104-finance"><div><span>'+v6t('Transfer bütçesi','Transfer budget')+'</span><b>€'+s.startingBudget+'M</b></div><div><span>'+v6t('Kadro değeri','Squad value')+'</span><b>€'+money(total)+'M</b></div><div><span>'+v6t('İlk 11 gücü','Starting XI rating')+'</span><b>'+avg+' <small>OVR</small></b></div><div><span>'+v6t('Teknik direktör','Head coach')+'</span><b>'+v6esc(p.COACH?.name||'—')+'</b></div></div><button class="v104-start" onclick="v104StartCareer()">'+v6t('Kariyere başla','Start career')+' <i class="fa-solid fa-play"></i></button></div><div class="v104-pitch-preview"><div class="v104-pitch-heading"><b>'+v6t('Dönemin ilk 11’i','Starting XI')+'</b><span>'+v6esc(s.formation)+'</span></div><div class="v104-mini-pitch"><div class="v104-mini-lines"></div>'+pitch+'</div></div></div>';
 }
