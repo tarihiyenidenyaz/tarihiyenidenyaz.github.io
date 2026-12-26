@@ -2875,7 +2875,7 @@ const V7_NEW_CLUBS=Object.fromEntries(V7_CLUB_ARCHIVE.map(([code,club,place,colo
                             </div>
                         </div>
                         <div class="flex flex-col gap-1 items-end">${btnHtml}
-                        ${posKey !== 'COACH' && !isDream ? `<button class="text-[11px] text-sky-300 underline" onclick="openDeal('${posKey}',${idx})">Pazarlık / Kirala</button>` : ''}
+                        ${posKey !== 'COACH' && !isDream ? `<button class="text-[11px] text-sky-300 underline" onclick="openDeal('${posKey}',${idx})">Pazarlık / Kirala${v114TradeCandidate(offer)?' / Takas':''}</button>` : ''}
                         ${isDream&&!benchMode&&emptyBenchSlot(posKey)&&canAfford?`<button class="text-[11px] text-emerald-300 underline" onclick="buyPlayer('${posKey}',${idx},null,'purchase','bench')">Yedeğe Al</button>`:''}
                         </div>
                     </div>
@@ -3198,10 +3198,11 @@ const V7_NEW_CLUBS=Object.fromEntries(V7_CLUB_ARCHIVE.map(([code,club,place,colo
             document.getElementById('rep-spent').textContent = `€${state.totalSpent}M`;
             document.getElementById('rep-value').textContent = `Değer: €${totalVal}M`;
             const openingCash=money(state.season.startingBudget),sponsorCash=money(state.sponsorAdvance||0),winterCash=money(state.midseason?.grant||state.result?.winterGrant||0);
-            const otherCash=money(state.budget-openingCash-state.totalEarned+state.totalSpent-sponsorCash-winterCash);
+            const goldCash=money(state.v113BudgetTotal||0),otherCash=money(state.budget-openingCash-state.totalEarned+state.totalSpent-sponsorCash-winterCash-goldCash);
             const cashParts=[v6t('Açılış kasası','Opening cash')+' €'+openingCash+'M',v6t('Satış','Sales')+' +€'+state.totalEarned+'M',v6t('Harcama','Spending')+' −€'+state.totalSpent+'M'];
             if(sponsorCash)cashParts.push(v6t('Sponsor avansı','Sponsor advance')+' +€'+sponsorCash+'M');
             if(winterCash)cashParts.push(v6t('Ocak desteği','January grant')+' +€'+winterCash+'M');
+            if(goldCash)cashParts.push(v6t('Altın marketi','Gold shop')+' +€'+goldCash+'M');
             if(otherCash)cashParts.push(v6t(state.career?.facilityYear===state.year&&otherCash<0?'Yatırım / diğer kasa hareketleri':'Diğer kasa hareketleri',state.career?.facilityYear===state.year&&otherCash<0?'Investment / other cash movements':'Other cash movements')+' '+(otherCash<0?'−':'+')+'€'+Math.abs(otherCash)+'M');
             document.getElementById('report-cash-breakdown').textContent=cashParts.join(' · ')+' = €'+state.budget+'M';
 
@@ -5337,7 +5338,7 @@ const V7_NEW_CLUBS=Object.fromEntries(V7_CLUB_ARCHIVE.map(([code,club,place,colo
             modal.innerHTML=`<div class="bg-fbNavyLight border border-white/20 rounded-2xl max-w-sm w-full max-h-[90vh] overflow-y-auto p-5 space-y-3"><h3 class="font-display text-xl font-bold">${offer.name}</h3><p class="text-sm text-slate-300">Bonservis €${offer.price}M · Kasa €${state.budget}M</p><div class="text-xs text-slate-400">${benchMode?'Hedef: Yedek kulübesi. ':''}Pazarlık tek deneme. Kiralık oyuncunun bonservisini sözleşmesi bitene kadar satın alabilirsin. Opsiyonlu kiralık 2 sezon kalır.</div>
             <label class="v103-field">Sözleşme süresi <select id="deal-years">${[1,2,3,4,5].map(n=>'<option value="'+n+'" '+(n===3?'selected':'')+'>'+n+' yıl</option>').join('')}</select></label><label class="text-xs text-slate-300">Yıllık maaş teklifi <select id="deal-wage" class="bg-fbNavy p-1 rounded"><option value="standard">Standart €${money(wageOf(offer)*(offer.ovr>=88?1.18:1))}M</option>${offer.ovr<88?'<option value="low">Düşük maaş (-%10)</option>':''}<option value="high">Yüksek maaş (+%10)</option></select></label><button id="deal-buy" ${state.budget<offer.price?'disabled':''} class="w-full bg-fbYellow disabled:opacity-40 text-fbNavy rounded-xl p-3 font-bold">${benchMode?'Yedek olarak al':'Transferi tamamla'} (€${offer.price}M)</button><button id="deal-bench" ${!slot||state.budget<offer.price?'disabled':''} class="w-full bg-fbYellow disabled:opacity-40 text-fbNavy rounded-xl p-3 font-bold text-sm">Oyuncuyu Yedek Olarak Al (€${offer.price}M)${!slot?' · Kulübe dolu':state.budget<offer.price?' · Bütçe yetersiz':''}</button>
             <button id="deal-discount" class="w-full bg-sky-400 text-fbNavy rounded-xl p-3 font-bold text-sm">€${discount}M teklif et</button><button id="deal-loan" class="w-full bg-emerald-400 text-fbNavy rounded-xl p-3 font-bold text-sm">1 yıllığına kirala (€${loan}M)</button><button id="deal-option" class="w-full bg-white/10 border border-white/20 rounded-xl p-2 text-xs">2 yıllık kiralık + satın alma opsiyonu (€${loan}M şimdi / €${dealPrice(offer.price,.82)}M sonra)</button>
-            ${tradeEligible?`<button id="deal-trade" class="w-full bg-white/10 border border-white/20 rounded-xl p-2 text-xs">${reserve.name} takası + €${tradePrice}M</button>`:''}<button id="deal-close" class="w-full border border-white/20 rounded-xl p-2 text-xs">Vazgeç</button></div>`;
+            ${v114TradeCandidate(offer)?`<button id="deal-trade" class="w-full bg-white/10 border border-white/20 rounded-xl p-3 text-sm font-bold">Oyuncu + para teklifi</button>`:''}<button id="deal-close" class="w-full border border-white/20 rounded-xl p-2 text-xs">Vazgeç</button></div>`;
             document.body.appendChild(modal);
             const close=()=>modal.remove(),token=marketName(offer.name);
             const still=()=>state.view==='manager'&&state.marketOffersByCat[getMarketCategoryKey(k)]?.[idx]===offer&&(benchMode?benchMarketActive(k):!state.squad[k]);
@@ -5368,7 +5369,7 @@ const V7_NEW_CLUBS=Object.fromEntries(V7_CLUB_ARCHIVE.map(([code,club,place,colo
             modal.querySelector('#deal-loan').onclick=()=>complete(loan,'loan');
             modal.querySelector('#deal-option').onclick=()=>complete(loan,'loan',target,{option:dealPrice(offer.price,.82),contract:2});
 
-            if(tradeEligible)modal.querySelector('#deal-trade').onclick=()=>{if(complete(tradePrice,"trade")){state.benchAvailable[k]=false;delete state.season.reserves[k];(state.soldNames||=[]).push(playerKey(reserve.name));state.transactions.unshift({type:'SWAP',posCode:k,name:reserve.name+' takas',ovr:reserve.ovr,amount:0});renderPitch();renderTransactionLog();updateTopStats();selectSlot(k);saveGame();}};
+            if(modal.querySelector('#deal-trade'))modal.querySelector('#deal-trade').onclick=()=>{if(still()){close();v114SwapOpen(offer);}};
         }
 
         const ACADEMY_NAMES={
@@ -6102,12 +6103,12 @@ function ntRender(){if(!nt){ntHome();return;}if(nt.phase==='callup'){ntRenderCal
 }
 function ntCtx(fn){if(ntContextDepth)return fn();const old=state;ntContextDepth++;try{state={year:NT_CUPS[nt.cup].year||2026,season:{club:ntName(nt.team),formation:'4-2-3-1',leagueName:NT_CUPS[nt.cup].name},tactic:nt.tactic};return fn();}finally{state=old;ntContextDepth--;}}
 function ntRoster(n,ids){return ntPool(n).filter(p=>ids.includes(p.id)).map(p=>({id:p.id,name:p.n,age:p.a,ovr:p.ovr,roles:p.roles,player:{name:p.n,ovr:p.ovr,age:p.a,roles:p.roles},form:0}));}
-function ntKits(a,b){const x=ntTeam(a)?.color||'#e5e7eb',y=ntTeam(b)?.color||'#285ba0';const contrast=(u,v)=>{const p=[1,3,5].map(i=>parseInt(u.slice(i,i+2),16)),q=[1,3,5].map(i=>parseInt(v.slice(i,i+2),16));return Math.hypot(...p.map((v,i)=>v-q[i]));};return [{main:x,trim:'#243348'},{main:contrast(x,y)<110?(contrast(x,'#f1f5f9')>110?'#f1f5f9':'#183e8a'):y,trim:'#131d31'}];}
+function ntKits(a,b){const x=nt?.team===a&&nt.v114Kit?'#f4f1e7':ntTeam(a)?.color||'#e5e7eb',y=ntTeam(b)?.color||'#285ba0';const contrast=(u,v)=>{const p=[1,3,5].map(i=>parseInt(u.slice(i,i+2),16)),q=[1,3,5].map(i=>parseInt(v.slice(i,i+2),16));return Math.hypot(...p.map((v,i)=>v-q[i]));};return [{main:x,trim:'#243348'},{main:contrast(x,y)<110?(contrast(x,'#f1f5f9')>110?'#f1f5f9':'#183e8a'):y,trim:'#131d31'}];}
 function ntPlay(watch){if(ntMatch||!nt||!ntFixture()||v8Live)return;ntRepairXI();if(Object.keys(nt.xi).length<11){showToast('İlk 11 tamamlanamadı.','error');return;}const f=ntFixture(),opp=f.a===nt.team?f.b:f.a,rp=ntPool(opp);const own=ntRoster(nt.team,nt.ids.filter(id=>ntAvailable(ntPlayer(id)))),avg=ntPower(nt.team);
 const otherPower=ntPower(opp),home={name:ntName(nt.team),user:true,power:avg,tactic:nt.tactic},away={name:ntName(opp),user:false,power:otherPower,tactic:'balanced'},fx={formation:'4-2-3-1',roster:own,injuries:{},main:Object.entries(nt.xi).map(([slot,id])=>({slot,id})),competition:NT_CUPS[nt.cup].name,stage:ntStage(),home,away,power:avg,avg,neutral:true};
-let q=ntCtx(()=>v8BuildMatch({fixture:fx,selection:nt.xi,tactic:nt.tactic},watch));q.kits=ntKits(nt.team,opp);q.opponent=Object.entries(ntDefaultXI(opp,rp.slice(0,ntTeam(opp).main.length).map(p=>p.id))).filter(([k])=>k!=='GK').map(([slot,id])=>({...rp.find(p=>p.id===id),slot}));q.final.opponent=ntName(opp);ntMatch={f,opp};
+if(nt.v114Camp===v113NtMatchKey())fx.power+=1.25;let q=ntCtx(()=>v8BuildMatch({fixture:fx,selection:nt.xi,tactic:nt.tactic},watch));q.kits=ntKits(nt.team,opp);q.opponent=Object.entries(ntDefaultXI(opp,rp.slice(0,ntTeam(opp).main.length).map(p=>p.id))).filter(([k])=>k!=='GK').map(([slot,id])=>({...rp.find(p=>p.id===id),slot}));q.final.opponent=ntName(opp);ntMatch={f,opp};
 if(!watch){ntCtx(()=>{while(q.processed<q.duration)v8Minute(q,true);q.finished=true;});ntCommit(v8Result(q));return;}document.getElementById('nt-overlay').hidden=true;v8Live=q;ntCtx(()=>v8RenderLive());v8Timer=setInterval(v8Tick,65);}
-function ntDecide(a,b,g1,g2,knockout){if(!knockout||g1!==g2)return {winner:g1===g2?null:g1>g2?a:b,pen:null};const diff=ntPower(a)-ntPower(b),win=Math.random()<Math.max(.33,Math.min(.67,.5+diff*.012)),base=3+Math.floor(Math.random()*3);return {winner:win?a:b,pen:win?[base,base-1]:[base-1,base]};}
+function ntDecide(a,b,g1,g2,knockout){if(!knockout||g1!==g2)return {winner:g1===g2?null:g1>g2?a:b,pen:null};const diff=ntPower(a)-ntPower(b),bonus=nt.v114Penalty===v113NtMatchKey()?(a===nt.team?0.08:b===nt.team?-0.08:0):0,win=Math.random()<Math.max(.25,Math.min(.75,Math.max(.33,Math.min(.67,.5+diff*.012))+bonus)),base=3+Math.floor(Math.random()*3);return {winner:win?a:b,pen:win?[base,base-1]:[base-1,base]};}
 function ntCommit(d){if(!ntMatch||!nt)return;const f=ntMatch.f,knockout=nt.phase==='knockout',all=ntRoundFixtures(),winners=[];let ownWon=false;
  for(const m of all){const user=m.a===nt.team||m.b===nt.team;let g1,g2;if(user){[g1,g2]=m.a===nt.team?[d.a,d.b]:[d.b,d.a];}else [g1,g2]=simulateFixtureMatch({power:ntPower(m.a),tactic:'balanced'},{power:ntPower(m.b),tactic:'balanced'},true);
  const dec=ntDecide(m.a,m.b,g1,g2,knockout);nt.results.push({...m,g1,g2,stage:ntStage(),pen:dec.pen});if(knockout){winners.push(dec.winner);if(user)ownWon=dec.winner===nt.team;}else{const a=nt.groups[m.group].find(t=>t.n===m.a),b=nt.groups[m.group].find(t=>t.n===m.b);a.p++;b.p++;a.gf+=g1;a.ga+=g2;b.gf+=g2;b.ga+=g1;if(g1===g2){a.d++;b.d++;a.pts++;b.pts++;}else if(g1>g2){a.w++;b.l++;a.pts+=3;}else{b.w++;a.l++;b.pts+=3;}}}
@@ -6397,7 +6398,7 @@ function v102GlobalOpen(){if(state.view!=='manager')return;v102Global={query:'',
 function v102GlobalRender(keepFocus=false){
  const f=v102Global,old=document.getElementById('v102-global-query'),caret=old?.selectionStart;
  const el=v10Overlay('Transfer Pazarı · '+state.year+'/'+(state.year+1));const result=v102Rows(f.cat,f);f.total=result.length;f.page=Math.max(0,Math.min(f.page,Math.ceil(result.length/V102_PAGE)-1));const rows=result.slice(f.page*V102_PAGE,(f.page+1)*V102_PAGE);v102Global.current=rows;
- el.innerHTML+='<div class="v102-controls" data-keep-language><label>Oyuncu ara<input id="v102-global-query" type="search" value="'+v6esc(f.query)+'" placeholder="Oyuncu adı veya kulüp" oninput="v102GlobalChange(\'query\',this.value)"></label><label>Mevki<select onchange="v102GlobalChange(\'cat\',this.value)"><option value="all">Tüm mevkiler</option>'+SCOUT_CATS.map(c=>'<option value="'+c+'" '+(f.cat===c?'selected':'')+'>'+V102_LABEL[c]+'</option>').join('')+'</select></label><label>Sırala<select onchange="v102GlobalChange(\'sort\',this.value)">'+v102SortOptions(f)+'</select></label><div class="v102-check"><label><input type="checkbox" '+(f.young?'checked':'')+' onchange="v102GlobalChange(\'young\',this.checked)"> Genç yetenekler</label><label><input type="checkbox" '+(f.afford?'checked':'')+' onchange="v102GlobalChange(\'afford\',this.checked)"> Bütçeme uygun</label></div><p class="nt-muted">'+f.total+' oyuncu · Kasa €'+state.budget+'M. Transfer için uygun ilk 11 veya yedek yeri aç.</p></div><div class="v102-global-list">'+rows.map((p,i)=>{const slot=v102Slot(p.cat);return '<article><div><b>'+v6esc(p.name)+'</b><small>'+V102_LABEL[p.cat]+' · '+p.age+' yaş · '+p.ovr+' OVR'+(p.isWonderkid?' · Genç yetenek':'')+' · '+(p.cat==='COACH'?'':'Pot. '+potentialOf(p,p.cat,p.isWonderkid))+'</small></div><div><b>€'+p.price+'M</b><button '+(!slot?'disabled':'')+' onclick="v102GlobalSelect('+i+')">'+(slot?(slot[1]?'Yedek transferi':'Transfer et'):'Yer aç')+'</button></div></article>';}).join('')+(rows.length?'':'<p>Aramana uyan oyuncu bulunamadı.</p>')+'</div>'+v102Pager(f,'v102GlobalPage');
+ el.innerHTML+='<div class="v102-controls" data-keep-language><label>Oyuncu ara<input id="v102-global-query" type="search" value="'+v6esc(f.query)+'" placeholder="Oyuncu adı veya kulüp" oninput="v102GlobalChange(\'query\',this.value)"></label><label>Mevki<select onchange="v102GlobalChange(\'cat\',this.value)"><option value="all">Tüm mevkiler</option>'+SCOUT_CATS.map(c=>'<option value="'+c+'" '+(f.cat===c?'selected':'')+'>'+V102_LABEL[c]+'</option>').join('')+'</select></label><label>Sırala<select onchange="v102GlobalChange(\'sort\',this.value)">'+v102SortOptions(f)+'</select></label><div class="v102-check"><label><input type="checkbox" '+(f.young?'checked':'')+' onchange="v102GlobalChange(\'young\',this.checked)"> Genç yetenekler</label><label><input type="checkbox" '+(f.afford?'checked':'')+' onchange="v102GlobalChange(\'afford\',this.checked)"> Bütçeme uygun</label></div><p class="nt-muted">'+f.total+' oyuncu · Kasa €'+state.budget+'M. Normal alım için kadro yeri aç; oyuncu + para teklifi ile doğrudan takas yapabilirsin.</p></div><div class="v102-global-list">'+rows.map((p,i)=>{const slot=v102Slot(p.cat);return '<article><div><b>'+v6esc(p.name)+'</b><small>'+V102_LABEL[p.cat]+' · '+p.age+' yaş · '+p.ovr+' OVR'+(p.isWonderkid?' · Genç yetenek':'')+' · '+(p.cat==='COACH'?'':'Pot. '+potentialOf(p,p.cat,p.isWonderkid))+'</small></div><div><b>€'+p.price+'M</b><button '+(!slot?'disabled':'')+' onclick="v102GlobalSelect('+i+')">'+(slot?(slot[1]?'Yedek transferi':'Transfer et'):'Yer aç')+'</button>'+(v114TradeCandidate(p)?'<button class="v114-swap" onclick="v114GlobalSwap('+i+')">Oyuncu + para</button>':'')+'</div></article>';}).join('')+(rows.length?'':'<p>Aramana uyan oyuncu bulunamadı.</p>')+'</div>'+v102Pager(f,'v102GlobalPage');
  if(keepFocus){const n=document.getElementById('v102-global-query');n.focus({preventScroll:true});try{n.setSelectionRange(caret,caret);}catch{}}
 }
 function v102GlobalChange(field,value){v102Global[field]=value;v102Global.page=0;v102GlobalRender(field==='query');}
@@ -6799,8 +6800,8 @@ function v110TradeRender(focus=false){
 function v110TradePage(step){v110Trade.page+=step;v110TradeRender();}
 function v110TradeChange(field,value){const f=v110Trade;if(!f)return;f[field]=value;if(field!=='target'){f.page=0;f.target=null;}f.cash=null;v110TradeRender(field==='query');}
 function v110TradeConfirm(){
- const f=v110Trade;if(!f||state.view!=='manager'||v91Auction)return false;const out=ownedPlayers().find(x=>playerKey(x.p.name)===f.out&&saleAllowed(x.p));if(!out)return false;const p=v110TradeOptions(out).find(p=>marketName(p.name)===f.target);if(!p)return false;
- const q=v110TradeQuote(out,p),cash=money(f.cash??q.required);if(!q.eligible||!Number.isFinite(cash)||cash<q.required||cash>state.budget||cash>p.price*1.12){showToast('Takas reddedildi. Nakit farkını ve bütçeni kontrol et.','error');return false;}
+ const f=v110Trade;if(!f||state.view!=='manager'||v91Auction)return false;const out=ownedPlayers().find(x=>playerKey(x.p.name)===f.out&&saleAllowed(x.p));if(!out)return false;const p=(f.pinned?v114TradeTarget(f):v110TradeOptions(out)).find(p=>marketName(p.name)===f.target);if(!p)return false;
+ const q=v110TradeQuote(out,p),cash=money(f.cash??q.required);if(!q.eligible||!v114TradeCompatible(out,p)||!Number.isFinite(cash)||cash<q.required||cash>state.budget||cash>p.price*1.12){showToast('Takas reddedildi. Nakit farkını ve bütçeni kontrol et.','error');return false;}
  const seller=v110RivalIndex().get(marketName(p.name)),recipient=seller?.c||state.career?.v103Rivals?.clubs[v103ClubKey(q.club)],old={...out.p},k=out.k;rememberUndo();
  const player={name:p.name,age:p.age,ovr:p.ovr,value:rosterValue(p,k,state.year),origin:'transfer',contract:Math.max(1,Math.min(5,f.years||3)),club:q.club,note:p.note,fictional:!!p.fictional,loan:false,seasonsAtClub:0,potential:potentialOf(p,k,p.isWonderkid),naturalKey:k,naturalCode:playerPosition(k)};
  assignPlayerRoles(player,k,state.year,state.season.formation,p.cat);player.sellValue=player.value;player.wage=money(wageOf(player)*(p.ovr>=88?1.14:1));
@@ -6812,9 +6813,9 @@ function v110TradeConfirm(){
  v110Trade=null;v10Close();updateTopStats();renderTransactionLog();renderPitch();selectSlot(k);updateLockerPulse('BUY',player,playerPosition(k));saveGame();showToast('Takas tamamlandı: '+player.name,'success');return true;
 }
 const v110HubBase=renderCareerHub;
-renderCareerHub=function(){v110HubBase();if(!state.season||!state.career||ntMatch)return;const e=document.getElementById('career-hub'),b=e?.querySelector('.v10-buttons')||e;if(!b||b.querySelector('#v110-archive'))return;b.insertAdjacentHTML('beforeend','<button id="v110-archive" onclick="v110Archive()">Kulüp tarihçesi</button><button onclick="v110WorldTab()">Değişen futbol dünyası</button><button onclick="v110TradeOpen()">Oyuncu takası</button>');if(v110Data()?.scenario)e.insertAdjacentHTML('beforeend',v110ScenarioHtml());};
+renderCareerHub=function(){v110HubBase();if(!state.season||!state.career||ntMatch)return;const e=document.getElementById('career-hub'),b=e?.querySelector('.v10-buttons')||e;if(!b||b.querySelector('#v110-archive'))return;b.insertAdjacentHTML('beforeend','<button id="v110-archive" onclick="v110Archive()">Kulüp tarihçesi</button><button onclick="v110WorldTab()">Değişen futbol dünyası</button>');if(v110Data()?.scenario)e.insertAdjacentHTML('beforeend',v110ScenarioHtml());};
 const v110OccupiedBase=renderOccupiedSlotPanel;
-renderOccupiedSlotPanel=function(k,p){v110OccupiedBase(k,p);if(k!=='COACH'&&saleAllowed(p)&&state.view==='manager')document.getElementById('action-panel')?.insertAdjacentHTML('beforeend','<button class="v102-entry" onclick="v110TradeOpen(\''+k+'\')">Bu oyuncuyla takas yap</button>');};
+renderOccupiedSlotPanel=function(k,p){v110OccupiedBase(k,p);};
 const v110ReportBase=renderCareerReport;
 renderCareerReport=function(r){v110ReportBase(r);const e=document.getElementById('career-report');if(e)e.insertAdjacentHTML('beforeend','<div class="v10-buttons"><button onclick="v110Archive()">Kulüp tarihçesi</button><button onclick="v110WorldTab()">Değişen futbol dünyası</button></div>'+v110ScenarioHtml());};
 // VAR and human-readable referee decisions. Separate RNG preserves the match generator's seeded journal.
@@ -7017,6 +7018,163 @@ const v112FinalStart=startCareer;
 startCareer=function(id){const d=V112_MAP.get(id),before=state;const result=v112FinalStart(id);if(d&&state!==before&&state.baseId===id&&state.view==='manager'){renderClubSwitcher();switchSiteTab('home');}return result;};
 const v112StatusHtml=v110ScenarioHtml;
 v110ScenarioHtml=function(){const html=v112StatusHtml();return V112_MAP.has(state.baseId)&&v110Data()?.scenario?.failure?html.replace('Süre doldu ·','Başarısız ·'):html;};
+
+// v11.3: one device-local wallet shared by all club and international modes.
+const V113_KEY='tyy-gold-wallet-v1', V113_SEASON_MAX=50;
+const v113T=(a,b)=>v6t(a,b);
+const v113Esc=v6esc;
+let v113Mode='home',v113Busy=false,v113Confirm=null;
+function v113Wallet(){
+ try{const raw=localStorage.getItem(V113_KEY);if(!raw)return {balance:0,claims:{},ledger:[]};
+ const w=JSON.parse(raw);if(!Number.isSafeInteger(w.balance)||w.balance<0||!w.claims||!Array.isArray(w.ledger))throw Error('wallet invalid');return w;
+ }catch(e){return null;}
+}
+function v113Write(w){localStorage.setItem(V113_KEY,JSON.stringify(w));}
+function v113Id(){return Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12);}
+function v113ClubScope(){return (state.season?.v10Custom?'custom:'+v103ClubKey(leagueLabel()):String(state.baseId||state.season?.id||''))+'|'+state.year;}
+function v113NtScope(){return 'nt|'+nt.cup+'|'+nt.team;}
+function v113Reward(key,amount,label,group=null){return {key,amount,label,group};}
+function v113Claim(batch,source,run){
+ const w=v113Wallet();if(!w||!batch.length)return 0;let total=0;
+ for(const a of batch){if(w.claims[a.key])continue;
+ const used=a.group?Object.values(w.claims).filter(c=>c.group===a.group).reduce((s,c)=>s+c.amount,0):0;
+ const amount=Math.max(0,Math.min(a.amount,a.group?V113_SEASON_MAX-used:a.amount));
+ if(!amount)continue;
+ w.claims[a.key]={amount,group:a.group,run};w.balance+=amount;total+=amount;
+ w.ledger.unshift({delta:amount,label:a.label,source,time:Date.now()});w.ledger=w.ledger.slice(0,300);
+ }
+ if(total){try{v113Write(w);}catch{return 0;}v113Refresh();}
+ return total;
+}
+function v113SeasonRewards(r){
+ const group='club|'+v113ClubScope(),out=[],add=(id,n,label)=>out.push(v113Reward(group+'|'+id,n,label,group));
+ if(r.careerReview&&!r.careerReview.failed)add('board',20,'Yönetim sezon hedefi');
+ if(r.v9Milestone?.met)add('milestone',10,'Ek sezon hedefi');
+ for(const [i,g] of (r.boardReport?.goals||[]).entries())if(g.met===true)add('story-'+g.kind+'-'+i,10,g.label);
+ if(r.promotion?.up?.includes(state.season.club))add('promotion',15,'Üst lige yükselme');
+ if(r.rank===1)add('league',10,'Lig şampiyonluğu');
+ if(r.cupChampion)add('cup',10,'Yerel kupa şampiyonluğu');
+ if(r.euroChampion)add('euro',15,'Avrupa kupası şampiyonluğu');
+ const sc=v110Data()?.scenario;if(sc?.status==='won'&&sc.completedYear===state.year)out.push(v113Reward('scenario|'+state.baseId+'|win',50,'Senaryo tamamlandı: '+sc.title));
+ return out;
+}
+const v113CompleteBase=completeCareerSeason;
+completeCareerSeason=function(r){v113CompleteBase(r);r.v113RewardRun=v113Id();r.v113Rewards=v113SeasonRewards(r);};
+function v113ClaimSeason(){const r=state.result;if(!state.simulated||!r?.v113RewardRun||!Array.isArray(r.v113Rewards))return;return v113Claim(r.v113Rewards,state.season.club+' · '+state.year+'/'+String(state.year+1).slice(-2),r.v113RewardRun);}
+const v113SaveBase=saveGame;
+saveGame=function(){v113SaveBase();if(state.season&&state.simulated&&state.result?.v113RewardRun&&!restoringSave)v113ClaimSeason();};
+function v113Earned(r){const w=v113Wallet();return (r?.v113Rewards||[]).reduce((s,a)=>s+(w?.claims[a.key]?.run===r.v113RewardRun?w.claims[a.key].amount:0),0);}
+function v113ClubRewardsPanel(r=null){
+ const n=r?v113Earned(r):0;
+ if(r&&!r.v113RewardRun)return '';
+ return '<section class="v113-rewards"><div><strong>'+v113T('Başarı ödülleri','Achievement rewards')+'</strong><b>'+ (r?'+'+n+' '+v113T('altın','gold'):v113T('Sezon başına 50 altına kadar','Up to 50 gold per season'))+'</b></div>'+
+ (r?'<p>'+ (n?v113T('Ödül ortak cüzdanına işlendi.','Rewards added to your shared wallet.'):(r.v113Rewards.length?v113T('Bu sonuçtaki ödüller daha önce alınmış veya sezon sınırına ulaşıldı.','Rewards were already collected or the seasonal limit was reached.'):v113T('Bu sezon ödül sağlayan bir hedef tamamlanmadı.','No reward-eligible objectives were completed this season.')))+'</p>':
+ '<p>'+v113T('Yönetim hedefi: 20 · Ek hedef: 10 · Hikâye hedefi: 10 altın. Kupalar ve yükselme ek ödül getirir.','Board: 20 · Extra goal: 10 · Story goal: 10 gold. Trophies and promotion grant extra rewards.')+(state.season?.scenarioOnly?' '+v113T('Senaryonun tüm şartları: ayrıca 50 altın.','All scenario objectives: 50 extra gold.'):'')+'</p>')+
+ '<button class="v113-market-link" onclick="v113Open(\'club\')">'+v113T('Altın marketi','Gold shop')+' <span data-v113-balance></span></button></section>';
+}
+const v113HubBase=renderCareerHub;
+renderCareerHub=function(){v113HubBase();const e=document.getElementById('career-hub');if(e&&state.season&&state.career&&!ntContextDepth&&!e.querySelector('.v113-rewards')){e.insertAdjacentHTML('beforeend',v113ClubRewardsPanel());v113Refresh();}};
+const v113ReportBase=renderCareerReport;
+renderCareerReport=function(r){v113ReportBase(r);const e=document.getElementById('career-report');if(e&&r?.v113RewardRun){e.insertAdjacentHTML('beforeend',v113ClubRewardsPanel(r));v113Refresh();}};
+const v113BoardBase=renderBoardObjectives;
+renderBoardObjectives=function(r=null){v113BoardBase(r);const e=document.getElementById('board-objectives');if(!e||e.classList.contains('hidden'))return;const rewards=r?.boardReport?.goals||activeBoardGoals();if(rewards.length)e.insertAdjacentHTML('beforeend','<p class="v113-small">'+v113T('Her tamamlanan başkan hedefi +10 altın (sezon sınırı dahilinde).','Each completed board objective grants 10 gold within the seasonal limit.')+'</p>');};
+function v113NtRewards(){
+ if(!nt||!['knockout','done'].includes(nt.phase))return [];
+ const own=nt.results.filter(m=>m.a===nt.team||m.b===nt.team),scope=v113NtScope(),out=[],add=(k,n,label)=>out.push(v113Reward(scope+'|'+k,n,label));
+ const group=nt.groups.find(g=>g.some(t=>t.n===nt.team)),qualified=nt.phase==='knockout'||own.some(m=>!/^Grup/.test(m.stage||''))||nt.champion;
+ if(group&&qualified)add('group',10,'Grup aşamasını geç');
+ if((nt.phase==='knockout'&&/^Yarı final$|^Final$/i.test(ntStage()))||own.some(m=>/Yarı final|Final/i.test(m.stage)&&!/çeyrek/i.test(m.stage)))add('semi',15,'Yarı finale ulaş');
+ if(nt.champion)add('winner',25,'Turnuva şampiyonluğu');
+ return out;
+}
+const v113NtCommitBase=ntCommit;
+ntCommit=function(d){const active=ntMatch&&nt;v113NtCommitBase(d);if(!active||!nt)return;nt.v113GoldRun||=v113Id();const reward=v113Claim(v113NtRewards(),ntName(nt.team)+' · '+NT_CUPS[nt.cup].name,nt.v113GoldRun);ntSave();v113Refresh();if(reward)showToast('+'+reward+' '+v113T('altın kazandın!','gold earned!'),'success');};
+function v113NationalPanel(){if(!nt)return '';return '<section class="v113-rewards"><div><strong>'+v113T('Federasyon ödülleri','Federation rewards')+'</strong><b>'+v113T('50 altına kadar','Up to 50 gold')+'</b></div><p>'+v113T('Gruptan çık: 10 · Yarı final: 15 · Şampiyonluk: 25. Aynı başarı yalnızca bir kez ödüllendirilir.','Advance from group: 10 · Semi-final: 15 · Win: 25. Each achievement is rewarded only once.')+'</p><button class="v113-market-link" onclick="v113Open(\'national\')">'+v113T('Milli takım marketi','National team shop')+' <span data-v113-balance></span></button></section>';}
+const v113NtRenderBase=ntRender;
+ntRender=function(){v113NtRenderBase();const e=document.getElementById('nt-dialog');if(nt&&e&&!e.querySelector('.v113-rewards')){const p=e.querySelector('.nt-teamhead');if(p)p.insertAdjacentHTML('afterend',v113NationalPanel());v113Refresh();}};
+const v113NtHomeBase=ntHome;
+ntHome=function(){v113NtHomeBase();const e=document.getElementById('nt-dialog');if(e&&!e.querySelector('#v113-nt-home')){e.querySelector('.nt-intro')?.insertAdjacentHTML('afterend','<button id="v113-nt-home" class="v113-market-link" onclick="v113Open(\'home\')">'+v113T('Altın cüzdanı','Gold wallet')+' <span data-v113-balance></span></button>');v113Refresh();}};
+function v113Refresh(){const w=v113Wallet();for(const e of document.querySelectorAll('[data-v113-balance]'))e.textContent=w?'◉ '+w.balance:'—';}
+function v113Nav(){const nav=document.querySelector('nav:has(#nav-landing)');if(nav&&!nav.querySelector('#v113-nav'))nav.querySelector('#nav-home').insertAdjacentHTML('afterend','<button id="v113-nav" class="site-nav-btn v113-nav" onclick="v113Open(state.season&&!homeMode?\'club\':\'home\')">'+v113T('Market','Shop')+' <span data-v113-balance></span></button>');v113Refresh();}
+const v113LandingBase=renderLanding;
+renderLanding=function(){v113LandingBase();v113Nav();const entry=document.getElementById('nt-entry');if(entry&&!entry.querySelector('#v113-entry'))entry.insertAdjacentHTML('beforeend','<button id="v113-entry" onclick="v113Open(\'home\')">'+v113T('Altın Marketi','Gold Shop')+' <span data-v113-balance></span></button>');v113Refresh();const up=document.getElementById('landing-update-list');if(up&&!up.querySelector('[data-v113-news]'))up.insertAdjacentHTML('afterbegin','<li data-v113-news>Başarı altınları ve kariyer marketi</li>');};
+const v113SwitchBase=switchSiteTab;
+switchSiteTab=function(t){v113SwitchBase(t);v113Nav();};
+function v113ClubAllowed(){return state.season&&state.career&&state.view==='manager'&&!state.simulated&&!homeMode&&!v8Live&&!ntMatch;}
+function v113ClubProducts(){
+ const multiplier=Math.min(1,eraBudgetFactor(state.year))*(v10Tier()===1?.65:1);
+ return [[25,money(2.5*multiplier)],[50,money(5*multiplier)],[100,money(10*multiplier)]].map(([cost,value],i)=>({id:'budget'+i,cost,value,title:'€'+value+'M '+v113T('ek bütçe','extra budget'),desc:v113T('Kulübün transfer kasasına doğrudan eklenir.','Added directly to the club transfer funds.')}));
+}
+function v113NtMatchKey(){const f=ntFixture();return f?ntStage()+'|'+(f.a===nt.team?f.b:f.a):'';}
+function v113NationalProducts(){const key=v113NtMatchKey();return [
+ {id:'recovery',cost:15,title:v113T('Sağlık desteği','Medical support'),desc:v113T('Mevcut sakatlıkların süresini bir maç azaltır. Kart cezalarına etki etmez.','Reduces current injuries by one match. Does not alter suspensions.'),disabled:!key||!Object.values(nt.injuries||{}).some(x=>x>0)||nt.v113Recovery===key},
+ {id:'analysis',cost:10,title:v113T('Rakip analizi','Opponent analysis'),desc:v113T('Bir sonraki rakibin beklenen ilk 11’ini ve güç ortalamasını açar.','Reveals the next opponent’s expected XI and average strength.'),disabled:!key,owned:!!key&&nt.v113Analysis===key}
+ ];}
+function v113Overlay(){let e=document.getElementById('v113-overlay');if(!e){e=document.createElement('div');e.id='v113-overlay';e.className='v113-overlay';e.innerHTML='<section role="dialog" aria-modal="true" aria-label="Altın marketi" id="v113-dialog"></section>';document.body.append(e);}e.hidden=false;return e.firstElementChild;}
+function v113Close(){document.getElementById('v113-overlay').hidden=true;v113Confirm=null;}
+function v113Open(mode){if(v8Live||ntMatch)return;v113Mode=mode;v113Confirm=null;v113Render();}
+function v113History(w){return '<details class="v113-history"><summary>'+v113T('Cüzdan hareketleri','Wallet history')+'</summary>'+ (w.ledger.slice(0,30).map(x=>'<div><span><b>'+v113Esc(x.label)+'</b><small>'+v113Esc(x.source)+'</small></span><strong class="'+(x.delta>0?'earned':'spent')+'">'+(x.delta>0?'+':'')+x.delta+'</strong></div>').join('')||'<p>'+v113T('Henüz işlem yok.','No transactions yet.')+'</p>')+'</details>';}
+function v113Render(){
+ const box=v113Overlay(),w=v113Wallet(),club=v113Mode==='club'&&state.season&&state.career,national=v113Mode==='national'&&nt;
+ box.innerHTML='<div class="v113-head"><h2>'+v113T('Altın Marketi','Gold Shop')+'</h2><button onclick="v113Close()">'+v113T('Kapat','Close')+' ×</button></div>';
+ if(!w){box.innerHTML+='<p>'+v113T('Cüzdan okunamadı. Kayıtların değiştirilmedi.','Wallet could not be read. Saves were not changed.')+'</p>';return;}
+ box.innerHTML+='<div class="v113-balance"><div><small>'+v113T('Ortak cüzdan','Shared wallet')+'</small><strong>◉ '+w.balance+' '+v113T('Altın','Gold')+'</strong></div><span>'+v113T('Sadece oyun içi başarılarla kazanılır','Earned only through gameplay')+'</span></div>';
+ if(club){
+ const available=v113ClubAllowed(),spent=state.v113BudgetGold||0;
+ box.innerHTML+='<h3>'+v113Esc(state.season.club)+' · '+state.year+'/'+String(state.year+1).slice(-2)+'</h3><p class="v113-small">'+v113T('Bir sezonda en fazla 100 altın bütçeye çevrilebilir. Tarihî ve alt lig ekonomisine göre paket tutarları ayarlanır.','Up to 100 gold may be exchanged per season. Packs scale to historical and lower-league economies.')+' '+spent+'/100</p>'+(!available?'<p class="v113-note">'+v113T('Bütçe paketleri yalnızca yaz veya kış transfer döneminde alınabilir.','Budget packs are available only during summer or winter transfer windows.')+'</p>':'');
+ box.innerHTML+='<div class="v113-products">'+v113ClubProducts().map(p=>v113Card(p,!available||p.disabled||(p.id.startsWith('budget')&&spent+p.cost>100)||w.balance<p.cost)).join('')+'</div>';
+ }else if(national){
+ box.innerHTML+='<h3>'+v113Esc(ntName(nt.team))+' · '+v113Esc(NT_CUPS[nt.cup].name)+'</h3><p class="v113-small">'+v113T('Milli takımlarda transfer bütçesi yoktur. Destekler yalnızca mevcut turnuvaya uygulanır.','National teams have no transfer budget. Support applies only to the current tournament.')+'</p><div class="v113-products">'+v113NationalProducts().map(p=>v113Card(p,!p.owned&&(p.disabled||w.balance<p.cost))).join('')+'</div>';
+ }else box.innerHTML+='<h3>'+v113T('Altın nasıl kazanılır?','How to earn gold')+'</h3><div class="v113-rules"><p>'+v113T('Kulüp hedefleri, kupalar ve yükselme: her sezon 50 altına kadar.','Club goals, trophies and promotion: up to 50 gold each season.')+'</p><p>'+v113T('Alternatif senaryoyu tamamen bitir: tek seferlik 50 altın.','Complete an alternative scenario: one-time 50 gold.')+'</p><p>'+v113T('Milli takım: gruptan çık, yarı finale ulaş ve kupayı kazan.','National team: progress from the group, reach the semi-final and win the cup.')+'</p></div><p>'+v113T('Bir kariyer veya milli takım turnuvasına girerek markette altın harcayabilirsin.','Enter a career or national team tournament to spend gold.')+'</p>';
+ if(v113Confirm)box.innerHTML+='<div class="v113-confirm"><strong>'+v113Esc(v113Confirm.title)+' · '+v113Confirm.cost+' '+v113T('altın','gold')+'</strong><p>'+v113T('Satın almayı onaylıyor musun?','Confirm this purchase?')+'</p><button onclick="v113BuyConfirmed()">'+v113T('Onayla','Confirm')+'</button><button onclick="v113Confirm=null;v113Render()">'+v113T('Vazgeç','Cancel')+'</button></div>';
+ box.innerHTML+=v113History(w)+'<p class="v113-small">'+v113T('Cüzdan bu tarayıcıda saklanır. Kayıt yuvaları arasında ortaktır; cihazlar arasında eşitlenmez.','The wallet is stored in this browser and shared across save slots; it does not sync across devices.')+'</p>';
+}
+function v113Card(p,disabled){return '<article class="v113-product"><h4>'+v113Esc(p.title)+'</h4><p>'+v113Esc(p.desc)+'</p><button '+(disabled?'disabled':'')+' onclick="v113Select(\''+p.id+'\')">'+(p.owned?v113T('Analizi görüntüle','View report'):'◉ '+p.cost+' · '+v113T('Al','Buy'))+'</button></article>';}
+function v113Select(id){const list=v113Mode==='club'&&state.season?v113ClubProducts():v113Mode==='national'&&nt?v113NationalProducts():[],p=list.find(x=>x.id===id);if(!p)return;if(p.owned)return v113ShowAnalysis();const w=v113Wallet();if(!w||w.balance<p.cost||p.disabled)return;v113Confirm={...p};v113Render();}
+function v113ShowAnalysis(){if(!nt||nt.v113Analysis!==v113NtMatchKey())return;const f=ntFixture(),opp=f.a===nt.team?f.b:f.a,p=ntPool(opp),xi=ntDefaultXI(opp,p.slice(0,ntTeam(opp).main.length).map(x=>x.id));const box=v113Overlay();box.innerHTML='<div class="v113-head"><h2>'+v113T('Rakip analizi','Opponent analysis')+'</h2><button onclick="v113Render()">'+v113T('Markete dön','Back to shop')+'</button></div><div class="v113-balance"><strong>'+v113Esc(ntName(opp))+'</strong><span>'+v113T('Ortalama güç','Average strength')+' '+ntPower(opp).toFixed(1)+' OVR</span></div><div class="v112-lineup">'+Object.entries(xi).map(([k,id])=>{const pl=p.find(x=>x.id===id);return pl?'<div><small>'+v113Esc(replayPositionLabel(k,'4-2-3-1'))+'</small><b>'+v113Esc(pl.n)+'</b><span>'+pl.ovr+'</span></div>':'';}).join('')+'</div><p class="v113-small">'+v113T('Rakibin tahmini ilk 11’i. Maç sonucunu değiştirmez.','Expected opposing XI. Does not change the match outcome.')+'</p>';}
+function v113BuyConfirmed(){
+ if(v113Busy||!v113Confirm)return;v113Busy=true;const id=v113Confirm.id;v113Confirm=null;
+ try{
+ const w=v113Wallet();if(!w)throw Error('Cüzdan okunamadı');
+ const club=v113Mode==='club',p=(club&&state.season?v113ClubProducts():v113Mode==='national'&&nt?v113NationalProducts():[]).find(x=>x.id===id);
+ if(!p||p.disabled||p.owned||w.balance<p.cost||club&&(!v113ClubAllowed()||(p.id.startsWith('budget')&&(state.v113BudgetGold||0)+p.cost>100))||!club&&(!ntFixture()||ntMatch||v8Live)){v113Render();return;}
+ const storageKey=club?slotKey():NT_KEY,prior=localStorage.getItem(storageKey),oldWallet=localStorage.getItem(V113_KEY);
+ const snapshot=club?{budget:state.budget,v113BudgetGold:state.v113BudgetGold,v113BudgetTotal:state.v113BudgetTotal,undo:state.undo,v114Medical:state.v114Medical,v114Youth:state.v114Youth,injuryCarry:state.injuryCarry?{...state.injuryCarry}:state.injuryCarry,midseason:state.midseason?{...state.midseason,injuries:{...state.midseason.injuries}}:state.midseason,squad:{...state.squad},season:{...state.season,reserves:{...state.season.reserves}}}:{injuries:{...nt.injuries},v113Recovery:nt.v113Recovery,v113Analysis:nt.v113Analysis,xi:{...nt.xi},v114Camp:nt.v114Camp,v114Penalty:nt.v114Penalty,v114Kit:nt.v114Kit};
+ try{
+ if(club){if(id.startsWith('budget')){state.budget=money(state.budget+p.value);state.v113BudgetGold=(state.v113BudgetGold||0)+p.cost;state.v113BudgetTotal=money((state.v113BudgetTotal||0)+p.value);}else if(id==='clubmedical'){const bag=currentInjuries();for(const k of Object.keys(bag))if(--bag[k]<=0)delete bag[k];state.v114Medical=state.year;}else if(id==='clubyouth'){const x=v114YouthPlayer();if(!x)throw Error('Genç oyuncu yok');const upgraded={...x.p,potential:Math.min(98,potentialOf(x.p,x.k)+2)};if(x.bench)state.season.reserves[x.k]=upgraded;else state.squad[x.k]=upgraded;state.v114Youth=state.year;}else throw Error('Unknown product');state.undo=null;localStorage.setItem(storageKey,JSON.stringify({currentClub,state:compactCareerState(),resumeCareer:true}));}
+ else{const key=v113NtMatchKey();if(id==='recovery'){for(const k of Object.keys(nt.injuries))if(--nt.injuries[k]<=0)delete nt.injuries[k];nt.v113Recovery=key;ntRepairXI();}else if(id==='analysis')nt.v113Analysis=key;else if(id==='camp')nt.v114Camp=key;else if(id==='penalty')nt.v114Penalty=key;else if(id==='kit')nt.v114Kit=true;else throw Error('Unknown product');localStorage.setItem(storageKey,JSON.stringify(nt));}
+ w.balance-=p.cost;w.ledger.unshift({delta:-p.cost,label:p.title,source:club?state.season.club+' · '+state.year:ntName(nt.team)+' · '+NT_CUPS[nt.cup].name,time:Date.now()});w.ledger=w.ledger.slice(0,300);v113Write(w);
+ }catch(e){Object.assign(club?state:nt,snapshot);try{prior===null?localStorage.removeItem(storageKey):localStorage.setItem(storageKey,prior);oldWallet===null?localStorage.removeItem(V113_KEY):localStorage.setItem(V113_KEY,oldWallet);}catch{}throw e;}
+ if(club){updateTopStats();renderPitch();renderCareerHub();if(state.selectedSlotKey)selectSlot(state.selectedSlotKey);}else ntRender();v113Refresh();showToast(v113T('Satın alma tamamlandı.','Purchase completed.'),'success');if(id==='analysis')v113ShowAnalysis();else v113Render();
+ }catch(e){showToast(v113T('İşlem tamamlanamadı; tekrar dene.','Purchase could not be completed; try again.'),'error');v113Render();}finally{v113Busy=false;}
+}
+const v113DetailsBase=v112Details;
+v112Details=function(id){v113DetailsBase(id);const e=document.querySelector('#v10-overlay .nt-dialog');if(e)e.querySelector('button[onclick^="v112Start"]')?.insertAdjacentHTML('beforebegin','<p class="v113-note">'+v113T('Tüm senaryo hedeflerini tamamla: +50 altın (tek seferlik).','Complete all scenario goals: +50 gold (once).')+'</p>');};
+window.addEventListener('storage',e=>{if(e.key===V113_KEY){v113Refresh();if(!document.getElementById('v113-overlay')?.hidden&&document.getElementById('v113-overlay')){v113Confirm=null;v113Render();}}});
+const v113CSS=document.createElement('style');v113CSS.textContent=`
+.v113-nav{white-space:nowrap;background:#392e17!important;color:#ffe5a0!important;border:1px solid #947431!important;padding:9px 12px!important;border-radius:10px;font-weight:800}
+[data-v113-balance]{color:#ffda70;white-space:nowrap;font-weight:800}
+.v113-overlay[hidden]{display:none!important}.v113-overlay{position:fixed;inset:0;z-index:100000;background:#020815db;display:grid;place-items:center;padding:16px;overscroll-behavior:contain}
+#v113-dialog{width:min(760px,100%);max-height:90dvh;overflow:auto;background:#101c2e;border:1px solid #43566e;border-radius:16px;padding:22px;color:#e9f1fb;box-shadow:0 16px 70px #0009}
+.v113-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}.v113-head h2{font-size:23px;font-weight:850;color:#fff}.v113-head button,.v113-confirm button{background:#22324a;color:#e9f1fb;border:1px solid #51627c;border-radius:9px;padding:10px 14px;font-weight:700}
+.v113-balance{display:flex;align-items:center;justify-content:space-between;gap:15px;background:linear-gradient(110deg,#49381c,#211e22);border:1px solid #977431;border-radius:12px;padding:18px;margin-bottom:18px}.v113-balance div{display:grid;gap:4px}.v113-balance small{color:#dcc58c;font-size:14px}.v113-balance strong{font-size:26px;color:#ffda70;font-weight:850}.v113-balance span{font-size:13px;color:#e2cca1;max-width:180px;text-align:right}
+#v113-dialog h3{font-size:18px;font-weight:800;margin:14px 0 8px}.v113-small{font-size:13px;color:#a9b9cc;margin:8px 0;line-height:1.5}.v113-note{padding:10px;background:#3b3020;color:#ffe1a2;border-radius:8px;font-size:14px}.v113-products{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:14px 0}.v113-product{display:flex;flex-direction:column;gap:10px;background:#15253a;border:1px solid #435872;border-radius:12px;padding:16px}.v113-product h4{font-size:17px;font-weight:800;color:#fff}.v113-product p{font-size:14px;line-height:1.5;color:#bfcde0;flex:1}.v113-product button,.v113-market-link{background:#f5cb56;color:#111927;border:1px solid #e6b64b;border-radius:9px;font-size:14px;font-weight:850;padding:11px 14px}.v113-product button:disabled{background:#26354b;border-color:#47566c;color:#a4afbe;cursor:not-allowed}.v113-market-link{background:#2e2b24;color:#ffdf82;border-color:#95733b;display:inline-flex;gap:9px;align-items:center;flex-wrap:wrap}.v113-rewards{border:1px solid #78623b;background:#1b2433;border-radius:10px;padding:12px;margin:10px 0;color:#ebedf2}.v113-rewards>div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px}.v113-rewards b{color:#ffdb73}.v113-rewards p{font-size:13px;color:#c0cce0;margin:6px 0 10px}.v113-history{border:1px solid #42546b;border-radius:10px;margin-top:16px;padding:12px}.v113-history summary{cursor:pointer;font-weight:750}.v113-history>div{display:flex;align-items:center;justify-content:space-between;gap:14px;border-top:1px solid #2b3e55;padding:10px 0;margin-top:4px}.v113-history span{display:grid;gap:3px;font-size:14px}.v113-history small{font-size:12px;color:#aebcd0}.v113-history .earned{color:#6de0b1}.v113-history .spent{color:#ffb7a4}.v113-confirm{background:#292e36;border:1px solid #dbb757;border-radius:10px;padding:14px;margin-top:12px}.v113-confirm p{margin:6px 0 12px}.v113-confirm button{margin-right:8px}.v113-confirm button:first-of-type{background:#f5cb56;color:#111927}.v113-rules p{padding:9px 0;border-bottom:1px solid #2f435e}
+@media(max-width:600px){.v113-overlay{padding:9px}#v113-dialog{padding:15px;max-height:92dvh}.v113-products{grid-template-columns:1fr}.v113-balance{padding:13px;align-items:flex-start}.v113-balance strong{font-size:22px}.v113-head h2{font-size:20px}.v113-nav{padding:7px 10px!important}}
+`;document.head.append(v113CSS);
+
+// v11.4: transfer offers use one exchange engine, with a fixed incoming player.
+function v114TradeCandidate(p){return !!p&&p.cat!=='COACH'&&!p.v9Free&&p.price>0&&!!state.career?.v103Rivals?.clubs?.[v103ClubKey(p.club||'')];}
+function v114TradeCompatible(out,p){return v114TradeCandidate(p)&&saleAllowed(out.p)&&p.ovr>=out.p.ovr-8&&categoryRoles(p.cat).includes(slotRole(out.k,state.season.formation));}
+function v114TradeTarget(f){return v102Rows(f.cat,{query:f.name,sort:'ovr'}).filter(p=>marketName(p.name)===f.target&&p.cat===f.cat&&v114TradeCandidate(p));}
+function v114GlobalSwap(i){const p=v102Global.current?.[i];if(p)v114SwapOpen(p);}
+function v114SwapOpen(p){if(state.view!=='manager'||v91Auction||!v114TradeCandidate(p))return;const eligible=ownedPlayers().filter(x=>v114TradeCompatible(x,p)&&v110TradeQuote(x,p).eligible);if(!eligible.length){showToast('Bu oyuncu için uygun, satılabilir takas oyuncun yok.','error');return;}v110Trade={pinned:true,name:p.name,cat:p.cat,target:marketName(p.name),out:playerKey(eligible[0].p.name),years:3,cash:null};v114SwapRender();}
+function v114SwapRender(){const f=v110Trade;if(!f?.pinned)return;const p=v114TradeTarget(f)[0];if(!p){v10Close();showToast('Oyuncu artık transfer pazarında değil.','error');return;}const players=ownedPlayers().filter(x=>v114TradeCompatible(x,p)&&v110TradeQuote(x,p).eligible);const out=players.find(x=>playerKey(x.p.name)===f.out);if(!out){v10Close();return;}const q=v110TradeQuote(out,p),box=v10Overlay('Transfer teklifi · '+p.name);box.innerHTML+='<p class="nt-muted">'+v110Esc(q.club)+' · '+p.ovr+' OVR · Bonservis €'+p.price+'M · Kasa €'+state.budget+'M</p><label class="v103-field">Takas edilecek oyuncun<select onchange="v110Trade.out=this.value;v110Trade.cash=null;v114SwapRender()">'+players.map(x=>'<option value="'+playerKey(x.p.name)+'" '+(x===out?'selected':'')+'>'+v110Esc(x.p.name)+' · '+playerPosition(x.k)+(x.bench?' (Y)':'')+' · '+x.p.ovr+' OVR</option>').join('')+'</select></label><div class="v110-trade-summary"><h3>'+v110Esc(out.p.name)+' ↔ '+v110Esc(p.name)+'</h3><p>Oyuncu kredisi €'+q.credit+'M · İstenen nakit farkı €'+q.required+'M. Gelen oyuncu takas edilen oyuncunun kadro yerine geçer.</p><label class="v103-field">Nakit teklif (€M)<input type="number" min="0" step="0.01" value="'+(f.cash??q.required)+'" oninput="v110Trade.cash=this.valueAsNumber"></label><label class="v103-field">Sözleşme<select onchange="v110Trade.years=Number(this.value)">'+[1,2,3,4,5].map(n=>'<option value="'+n+'" '+(n===f.years?'selected':'')+'>'+n+' yıl</option>').join('')+'</select></label><p class="nt-muted">'+(q.required>state.budget?'Bütçe yetersiz. Başka oyuncu seçebilirsin.':'Karşı kulüp bu farkı kabul eder.')+'</p><button class="v110-button" '+(q.required>state.budget?'disabled':'')+' onclick="v110TradeConfirm()">Takas teklifini onayla</button><button class="v110-button" onclick="v110Trade=null;v102GlobalOpen()">Transfer pazarına dön</button></div>';}
+function v114YouthPlayer(){return ownedPlayers().filter(x=>!x.p.loan&&x.p.age<=23&&potentialOf(x.p,x.k)<98).sort((a,b)=>potentialOf(b.p,b.k)-potentialOf(a.p,a.k)||a.p.age-b.p.age)[0];}
+const v114ClubBase=v113ClubProducts;
+v113ClubProducts=function(){const youth=v114YouthPlayer();return [...v114ClubBase(),{id:'clubmedical',cost:15,title:v113T('Sağlık ekibi','Medical team'),desc:v113T('Mevcut sakatlıkların süresini bir maç azaltır. Sezon başına bir kez.','Reduces existing injuries by one match. Once per season.'),disabled:state.v114Medical===state.year||!Object.values(currentInjuries()).some(x=>x>0)},{id:'clubyouth',cost:30,title:v113T('Genç oyuncu gelişim kampı','Youth development camp'),desc:youth?youth.p.name+' · '+v113T('Potansiyel','Potential')+' '+potentialOf(youth.p,youth.k)+' → '+Math.min(98,potentialOf(youth.p,youth.k)+2)+'. '+v113T('Sezonda bir kez.','Once per season.'):v113T('23 yaş ve altı uygun oyuncu yok.','No eligible player aged 23 or younger.'),disabled:!youth||state.v114Youth===state.year}];};
+const v114NationalBase=v113NationalProducts;
+v113NationalProducts=function(){const key=v113NtMatchKey();return [...v114NationalBase(),{id:'camp',cost:25,title:v113T('Özel hazırlık kampı','Special training camp'),desc:v113T('Sonraki maçta takım gücüne +1,25. Tek maçlık, biriktirilemez.','Adds +1.25 team power for the next match. Cannot stack.'),disabled:!key||nt.v114Camp===key},{id:'penalty',cost:20,title:v113T('Penaltı antrenmanı','Penalty training'),desc:v113T('Bir sonraki eleme maçı penaltılara giderse kazanma olasılığını 8 puan artırır.','If the next knockout match goes to penalties, win chance increases by 8 percentage points.'),disabled:!key||nt.phase!=='knockout'||nt.v114Penalty===key},{id:'kit',cost:25,title:v113T('Alternatif forma rengi','Alternative team colours'),desc:v113T('Turnuva boyunca 2D maçlarda açık renk alternatif forma kullanılır.','Uses light alternate colours in 2D matches for the rest of the tournament.'),disabled:!key||!!nt.v114Kit}];};
+const v114CSS=document.createElement('style');v114CSS.textContent='.v102-global-list .v114-swap{background:#17394a;color:#9be9ee;border:1px solid #39778b;margin-top:4px;white-space:nowrap}.v110-trade-summary .v110-button{margin:6px 5px 0 0}';document.head.append(v114CSS);
 
 window.onload=v68Boot;
         if(typeof document.addEventListener==='function')document.addEventListener('DOMContentLoaded',v68Boot,{once:true});
